@@ -1,0 +1,25 @@
+<svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgNGO" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#132414"/>
+      <stop offset="100%" stop-color="#1f3d1f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bgNGO)"/>
+  <g opacity="0.9">
+    <path d="M1030 400 c-30 -35 -90 -10 -90 30 c0 45 90 100 90 100 s90 -55 90 -100 c0 -40 -60 -65 -90 -30 Z" fill="none" stroke="#e8a33d" stroke-width="3"/>
+    <circle cx="1030" cy="580" r="4" fill="#e8a33d"/>
+  </g>
+  <text x="90" y="200" font-family="Georgia, 'Times New Roman', serif" font-size="24" letter-spacing="4" fill="#e8a33d">COMMUNITY &amp; WELFARE APP</text>
+  <text x="90" y="290" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="600" fill="#f6f4ee">Mahaveer Nav</text>
+  <text x="90" y="360" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="600" fill="#f6f4ee">Yuvak Mandal</text>
+  <text x="90" y="450" font-family="Arial, sans-serif" font-size="22" fill="#f6f4eeaa">Blood donation drives · events · membership &amp; donations</text>
+  <g font-family="'Courier New', monospace" font-size="16" fill="#e8a33d">
+    <rect x="90" y="500" width="220" height="34" rx="17" fill="none" stroke="#e8a33d55"/>
+    <text x="112" y="522">React Native</text>
+    <rect x="325" y="500" width="120" height="34" rx="17" fill="none" stroke="#e8a33d55"/>
+    <text x="347" y="522">Expo</text>
+    <rect x="460" y="500" width="180" height="34" rx="17" fill="none" stroke="#e8a33d55"/>
+    <text x="482" y="522">TypeScript</text>
+  </g>
+</svg>

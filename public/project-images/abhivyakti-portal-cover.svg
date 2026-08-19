@@ -1,0 +1,29 @@
+<svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgAbhi" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0e2230"/>
+      <stop offset="100%" stop-color="#123a44"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bgAbhi)"/>
+  <g opacity="0.9">
+    <path d="M950 380 h190 a20 20 0 0 1 20 20 v130 a20 20 0 0 1 -20 20 h-120 l-40 45 v-45 h-30 a20 20 0 0 1 -20 -20 v-130 a20 20 0 0 1 20 -20 Z" fill="none" stroke="#5fd4c0" stroke-width="3"/>
+    <circle cx="1000" cy="450" r="6" fill="#5fd4c0"/>
+    <circle cx="1045" cy="450" r="6" fill="#5fd4c0"/>
+    <circle cx="1090" cy="450" r="6" fill="#5fd4c0"/>
+  </g>
+  <text x="90" y="220" font-family="Georgia, 'Times New Roman', serif" font-size="24" letter-spacing="4" fill="#5fd4c0">EMPLOYEE SUGGESTION PORTAL</text>
+  <text x="90" y="320" font-family="Georgia, 'Times New Roman', serif" font-size="86" font-weight="600" fill="#f6f4ee">Abhivyakti</text>
+  <text x="90" y="390" font-family="Georgia, 'Times New Roman', serif" font-size="40" fill="#f6f4eecc">अभिव्यक्ति — Voice of Ideas</text>
+  <text x="90" y="450" font-family="Arial, sans-serif" font-size="22" fill="#f6f4eeaa">Hindi/English · voice-to-text input · admin analytics dashboard</text>
+  <g font-family="'Courier New', monospace" font-size="16" fill="#5fd4c0">
+    <rect x="90" y="500" width="120" height="34" rx="17" fill="none" stroke="#5fd4c055"/>
+    <text x="112" y="522">PHP 8</text>
+    <rect x="225" y="500" width="140" height="34" rx="17" fill="none" stroke="#5fd4c055"/>
+    <text x="247" y="522">MySQL</text>
+    <rect x="380" y="500" width="180" height="34" rx="17" fill="none" stroke="#5fd4c055"/>
+    <text x="402" y="522">Bootstrap 5</text>
+    <rect x="575" y="500" width="170" height="34" rx="17" fill="none" stroke="#5fd4c055"/>
+    <text x="597" y="522">Chart.js</text>
+  </g>
+</svg>
