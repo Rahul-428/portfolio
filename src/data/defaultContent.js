@@ -6,7 +6,7 @@ const defaultContent = {
   // Bump this whenever defaultContent.js's projects/categories/etc change in
   // a way that should override what's already cached in a visitor's browser
   // (see src/utils/storage.js and ContentContext.jsx for how this is used).
-  seedVersion: 4,
+  seedVersion: 5,
 
   site: {
     title: 'Rahul Mathur',
@@ -37,9 +37,9 @@ const defaultContent = {
     aboutText:
       'I design and build production-grade software end to end — from database schema and backend API to the UI that non-technical users actually enjoy using. My work spans internal enterprise tools, mobile apps, and analytics dashboards, all with a focus on reliability, clean architecture, and usability.',
     stats: [
-      { label: 'Projects shipped', value: '8+' },
+      { label: 'Projects shipped', value: '25+' },
       { label: 'Technologies used', value: '20+' },
-      { label: 'Domains covered', value: '5' },
+      { label: 'Domains covered', value: '15+' },
     ],
     skills: [
       'React',
@@ -138,7 +138,7 @@ const defaultContent = {
         'The web admin is built with React + Vite, using TanStack Query for server-state management (caching, background refetch, optimistic updates) and Zustand for UI-local state. Recharts powers dashboard visualizations. The mobile scanner uses Expo camera APIs for QR reading and a local-first data layer that queues inspection records while offline, retrying sync automatically on reconnect. The backend is Express 5 + Sequelize + PostgreSQL, following a custom migration runner convention (numbered *.migration.js files executed on startup) instead of sequelize-cli, with rate limiting, Helmet, and CORS locked to the configured origin.',
       resultsImpact:
         'The result is a single system replacing disconnected paper logs with one auditable record per asset, viewable in real time regardless of which building or technician logged it — an offline-capable, multi-tenant compliance platform spanning three separate codebases (Node/PostgreSQL API, React web, React Native mobile) architected so each piece can evolve independently.',
-      client: 'Independent Product',
+      client: 'Rswm Ltd.',
       date: '2026-05-01',
       role: 'Full-Stack Developer',
       tools: ['Node.js', 'Express', 'PostgreSQL', 'Sequelize', 'React', 'Vite', 'TanStack Query', 'Recharts', 'Zustand', 'React Native', 'Expo', 'JWT', 'QR Codes', 'Swagger'],
@@ -198,7 +198,7 @@ const defaultContent = {
         'Built on PHP 8 with MySQL for data persistence, Bootstrap 5 for a responsive mobile-friendly layout, and vanilla JavaScript/jQuery for interactive features — voice transcription, DataTables, live chart updates, and drag-and-drop uploads. Every database interaction uses PDO prepared statements; every form carries a CSRF token; all user-submitted text is sanitized before storage or display.',
       resultsImpact:
         'The concrete result is a functioning suggestion pipeline: employees can submit an idea in under a minute in their preferred language and input method, and admins get a structured, filterable, exportable view instead of a physical inbox or email chain. The QR delivery and voice input specifically address the two biggest friction points identified during design — forgetting the URL and preferring spoken to typed input.',
-      client: 'Independent Product',
+      client: 'Rswm Ltd.',
       date: '2026-05-15',
       role: 'Full-Stack Developer',
       tools: ['PHP 8', 'MySQL', 'Bootstrap 5', 'JavaScript', 'jQuery', 'Chart.js', 'DataTables', 'Web Speech API', 'QR Code', 'PHPMailer'],
@@ -254,7 +254,7 @@ const defaultContent = {
         'Built with PHP and MySQL, with a responsive JavaScript-enhanced frontend designed to work reliably on the lower-spec shared desktops typical in HR back-offices — no heavy JS framework dependency, no slow initial bundle load. The backend follows a clean separation of controllers, services, and helpers, with the OT formula centralized in a single calculation function so any future policy change (e.g. a new minimum threshold) is a one-line update.',
       resultsImpact:
         'The portal turns a formula-and-spreadsheet-dependent monthly task into a consistent, rule-enforced process: every OT entry is calculated the same way every time, with a full audit trail and exportable payroll record. The role-scoped design means a Unit Admin in one branch cannot see or affect another branch\'s data, while Central and Super Admins see the whole picture.',
-      client: 'Independent Product',
+      client: 'Rswm Ltd.',
       date: '2026-07-01',
       role: 'Full-Stack Developer',
       tools: ['PHP', 'MySQL', 'JavaScript', 'CSS', 'CSV Import/Export'],
@@ -304,7 +304,7 @@ const defaultContent = {
         "Built with PHP and MySQL, using PHPMailer for reliable transactional email delivery and jQuery for the interactive front-desk UI. Multi-branch mail configuration is handled through separate, per-location mail scripts, keeping each facility's notification routing independent and easy to adjust without affecting other branches.",
       resultsImpact:
         "The system replaces an untrackable paper logbook with a structured, searchable digital record and near-instant host notification — a concrete operational improvement over the manual process.",
-      client: 'Independent Product',
+      client: 'Rswm Ltd.',
       date: '2025-11-20',
       role: 'Full-Stack Developer',
       tools: ['PHP', 'MySQL', 'PHPMailer', 'jQuery'],
@@ -324,7 +324,7 @@ const defaultContent = {
       slug: 'labor-management-system',
       title: 'Labor Management System — Attendance, Loss & Forecast Engine',
       categoryId: 'cat-web-software',
-      coverImage: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1200&auto=format&fit=crop',
+      coverImage: '/project-images/labor-management-cover.svg',
       shortDescription:
         'A full-stack Node.js/PostgreSQL + React system for multi-unit labor attendance tracking, automated financial-loss calculation, and a rule-based absenteeism forecast engine driven by origin-risk calendars (festivals, crops, elections, weather).',
       briefing:
@@ -358,7 +358,7 @@ const defaultContent = {
         'The backend is Express 5 + Sequelize + PostgreSQL, using a custom migration runner (numbered *.migration.js files executed on startup) rather than sequelize-cli, for simpler deployment on the target Windows Server environment. Rate limiting, Helmet, and a strict CORS origin guard are in place. The nightly cron runs at 01:00 for attendance rollup and 01:30 for forecast generation, sequenced so the forecast always works from fresh summarized data.',
       resultsImpact:
         'The result is a system that transforms an unmanaged, reactive absenteeism problem into a measurable, forecastable one: HR can see which departments carry the most risk in the next 30 days, down to the specific calendar event driving it, and act in advance rather than scrambling the morning of a shortage.',
-      client: 'Enterprise Internal Tool',
+      client: 'Rswm Ltd.',
       date: '2026-08-01',
       role: 'Full-Stack Developer',
       tools: ['Node.js', 'Express 5', 'PostgreSQL', 'Sequelize', 'React', 'Vite', 'JWT', 'Swagger', 'Excel Import', 'Cron Jobs'],
@@ -373,9 +373,7 @@ const defaultContent = {
         'API documentation with Swagger/OpenAPI',
         'Windows Server + Apache reverse proxy deployment (PM2)',
       ],
-      gallery: [
-        'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1200&auto=format&fit=crop',
-      ],
+      gallery: ['/project-images/labor-management-cover.svg'],
       liveUrl: '',
       repoUrl: '',
       featured: true,
@@ -385,7 +383,7 @@ const defaultContent = {
       slug: 'employee-event-reminder',
       title: 'Employee Event Reminder — Birthday & Anniversary Email System',
       categoryId: 'cat-web-software',
-      coverImage: 'https://images.unsplash.com/photo-1513128034602-7814ccaddd4e?q=80&w=1200&auto=format&fit=crop',
+      coverImage: '/project-images/employee-reminder-cover.svg',
       shortDescription:
         'A self-contained PHP 8 application that tracks employee birthdays, marriage anniversaries, and work anniversaries across business units and automatically sends personalized reminder emails to both the employee and all their unit colleagues — with per-unit sender identity, idempotent delivery, and customizable email templates.',
       briefing:
@@ -421,7 +419,7 @@ const defaultContent = {
         "Built on PHP 8.0+ (intentionally avoiding 8.1+-only syntax for broad XAMPP compatibility), MySQL/MariaDB, and PHPMailer 7.1.1 vendored directly — no Composer required. The application follows a clean MVC structure with a custom router, centralized authorization, and repository classes for all database access. Migrations run via CLI only (not over HTTP), with a dedicated limited-privilege database user for day-to-day operation.",
       resultsImpact:
         "The system ensures every employee event is acknowledged on the correct day, consistently, without anyone having to remember to do it — and that every colleague in the unit is personally notified, not just CC'd on a group email. The idempotent delivery design means it can be scheduled aggressively (every 5 minutes) without any risk of duplicate sends.",
-      client: 'Independent Product',
+      client: 'Rswm Ltd.',
       date: '2026-08-16',
       role: 'Full-Stack Developer',
       tools: ['PHP 8', 'MySQL', 'PHPMailer', 'JavaScript', 'Excel Import', 'Cron / Task Scheduler'],
@@ -436,9 +434,7 @@ const defaultContent = {
         'Cron job design for scheduled, idempotent background tasks',
         'Security hardening: CSRF, rate-limited login, bcrypt, parameterized queries',
       ],
-      gallery: [
-        'https://images.unsplash.com/photo-1513128034602-7814ccaddd4e?q=80&w=1200&auto=format&fit=crop',
-      ],
+      gallery: ['/project-images/employee-reminder-cover.svg'],
       liveUrl: '',
       repoUrl: '',
       featured: true,
@@ -611,7 +607,7 @@ const defaultContent = {
       slug: 'bizmanager-dashboard',
       title: 'BizManager — Business Management Dashboard',
       categoryId: 'cat-ux-ui',
-      coverImage: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop',
+      coverImage: '/project-images/bizmanager-cover.svg',
       shortDescription:
         'A full-featured React + TypeScript business management dashboard with animated sidebar navigation, a project tracker, team management with member detail pages, analytics, notifications, and settings — built with shadcn/ui, MUI, Radix UI, and Framer Motion.',
       briefing:
@@ -656,9 +652,7 @@ const defaultContent = {
         'Dashboard / analytics UI design',
         'Design system consistency across a rich component stack',
       ],
-      gallery: [
-        'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop',
-      ],
+      gallery: ['/project-images/bizmanager-cover.svg'],
       liveUrl: '',
       repoUrl: '',
       featured: false,

@@ -1,0 +1,70 @@
+<svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgBiz" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1520"/>
+      <stop offset="100%" stop-color="#1a1030"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e2a40"/>
+      <stop offset="100%" stop-color="#131a2e"/>
+    </linearGradient>
+    <linearGradient id="accentBar" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#3a5fc0"/>
+      <stop offset="100%" stop-color="#6a9ef0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bgBiz)"/>
+  <polygon points="1200,0 1200,800 680,800" fill="#0a1020" opacity="0.6"/>
+  <!-- Dashboard UI motif -->
+  <g transform="translate(830, 200)" opacity="0.92">
+    <!-- Main card -->
+    <rect x="0" y="0" width="320" height="200" rx="12" fill="url(#panelGrad)" stroke="#3a5fc055" stroke-width="1.5"/>
+    <!-- Sidebar strip -->
+    <rect x="0" y="0" width="52" height="200" rx="12" fill="#1a2540"/>
+    <circle cx="26" cy="36" r="10" fill="#6a9ef0" opacity="0.8"/>
+    <rect x="14" y="70" width="24" height="4" rx="2" fill="#6a9ef055"/>
+    <rect x="14" y="84" width="24" height="4" rx="2" fill="#6a9ef055"/>
+    <rect x="14" y="98" width="24" height="4" rx="2" fill="#6a9ef055"/>
+    <rect x="14" y="112" width="24" height="4" rx="2" fill="#6a9ef0" opacity="0.7"/>
+    <!-- Content area -->
+    <text x="70" y="32" font-family="Arial" font-size="12" fill="#f6f4ee" opacity="0.5">Overview</text>
+    <!-- Metric cards -->
+    <rect x="68" y="46" width="74" height="52" rx="8" fill="#243060" opacity="0.8"/>
+    <text x="82" y="66" font-family="Arial" font-size="9" fill="#6a9ef0">Projects</text>
+    <text x="82" y="84" font-family="Arial" font-size="18" font-weight="bold" fill="#f6f4ee">24</text>
+    <rect x="152" y="46" width="74" height="52" rx="8" fill="#243060" opacity="0.8"/>
+    <text x="166" y="66" font-family="Arial" font-size="9" fill="#6a9ef0">Team</text>
+    <text x="166" y="84" font-family="Arial" font-size="18" font-weight="bold" fill="#f6f4ee">8</text>
+    <rect x="236" y="46" width="68" height="52" rx="8" fill="#243060" opacity="0.8"/>
+    <text x="250" y="66" font-family="Arial" font-size="9" fill="#6a9ef0">Tasks</text>
+    <text x="250" y="84" font-family="Arial" font-size="18" font-weight="bold" fill="#f6f4ee">61</text>
+    <!-- Mini bar chart -->
+    <rect x="68" y="112" width="236" height="72" rx="8" fill="#1a2340" opacity="0.7"/>
+    <rect x="84" y="148" width="20" height="24" rx="3" fill="url(#accentBar)" opacity="0.7"/>
+    <rect x="116" y="136" width="20" height="36" rx="3" fill="url(#accentBar)" opacity="0.85"/>
+    <rect x="148" y="126" width="20" height="46" rx="3" fill="url(#accentBar)"/>
+    <rect x="180" y="140" width="20" height="32" rx="3" fill="url(#accentBar)" opacity="0.75"/>
+    <rect x="212" y="130" width="20" height="42" rx="3" fill="url(#accentBar)" opacity="0.9"/>
+    <rect x="244" y="142" width="20" height="30" rx="3" fill="url(#accentBar)" opacity="0.65"/>
+    <!-- Animated sidebar indicator -->
+    <rect x="0" y="105" width="4" height="24" rx="2" fill="#6a9ef0"/>
+  </g>
+  <!-- Floating tag -->
+  <rect x="830" y="432" width="220" height="34" rx="17" fill="#3a5fc0" opacity="0.25" stroke="#6a9ef055" stroke-width="1"/>
+  <text x="860" y="454" font-family="'Courier New', monospace" font-size="14" fill="#6a9ef0">Framer Motion · shadcn/ui</text>
+
+  <text x="90" y="220" font-family="Georgia, 'Times New Roman', serif" font-size="24" letter-spacing="4" fill="#6a9ef0">BUSINESS MANAGEMENT DASHBOARD</text>
+  <text x="90" y="320" font-family="Georgia, 'Times New Roman', serif" font-size="86" font-weight="600" fill="#f6f4ee">BizManager</text>
+  <text x="90" y="406" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="600" fill="#f6f4ee80">Projects · Team · Analytics</text>
+  <text x="90" y="460" font-family="Arial, sans-serif" font-size="22" fill="#f6f4eeaa">Animated sidebar · Auth routing · 9 full-page routes</text>
+  <g font-family="'Courier New', monospace" font-size="16" fill="#6a9ef0">
+    <rect x="90" y="502" width="110" height="34" rx="17" fill="none" stroke="#6a9ef055"/>
+    <text x="112" y="524">React</text>
+    <rect x="215" y="502" width="155" height="34" rx="17" fill="none" stroke="#6a9ef055"/>
+    <text x="237" y="524">TypeScript</text>
+    <rect x="385" y="502" width="175" height="34" rx="17" fill="none" stroke="#6a9ef055"/>
+    <text x="407" y="524">shadcn/ui</text>
+    <rect x="575" y="502" width="195" height="34" rx="17" fill="none" stroke="#6a9ef055"/>
+    <text x="597" y="524">Framer Motion</text>
+  </g>
+</svg>

@@ -1,0 +1,44 @@
+<svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgLabor" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1a2e"/>
+      <stop offset="100%" stop-color="#1a2e1a"/>
+    </linearGradient>
+    <linearGradient id="chartBar" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#2a6e3a"/>
+      <stop offset="100%" stop-color="#4ecf72"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bgLabor)"/>
+  <polygon points="1200,0 1200,800 700,800" fill="#0a1f0a" opacity="0.6"/>
+  <!-- Bar chart motif -->
+  <g opacity="0.85">
+    <rect x="920" y="500" width="48" height="140" rx="6" fill="url(#chartBar)" opacity="0.7"/>
+    <rect x="985" y="430" width="48" height="210" rx="6" fill="url(#chartBar)" opacity="0.85"/>
+    <rect x="1050" y="370" width="48" height="270" rx="6" fill="url(#chartBar)" opacity="0.95"/>
+    <rect x="1115" y="460" width="48" height="180" rx="6" fill="url(#chartBar)" opacity="0.6"/>
+    <!-- Forecast line -->
+    <polyline points="944,495 1009,425 1074,365 1139,455" fill="none" stroke="#4ecf72" stroke-width="3" stroke-dasharray="10 5" opacity="0.8"/>
+    <circle cx="944" cy="495" r="6" fill="#4ecf72"/>
+    <circle cx="1009" cy="425" r="6" fill="#4ecf72"/>
+    <circle cx="1074" cy="365" r="6" fill="#4ecf72"/>
+    <circle cx="1139" cy="455" r="6" fill="#4ecf72"/>
+    <!-- Alert badge -->
+    <circle cx="1139" cy="455" r="18" fill="none" stroke="#f0c040" stroke-width="2" opacity="0.7"/>
+    <text x="1133" y="460" font-family="Arial" font-size="16" fill="#f0c040">!</text>
+  </g>
+  <text x="90" y="220" font-family="Georgia, 'Times New Roman', serif" font-size="24" letter-spacing="4" fill="#4ecf72">WORKFORCE &amp; ATTENDANCE INTELLIGENCE</text>
+  <text x="90" y="320" font-family="Georgia, 'Times New Roman', serif" font-size="86" font-weight="600" fill="#f6f4ee">Labor</text>
+  <text x="90" y="406" font-family="Georgia, 'Times New Roman', serif" font-size="86" font-weight="600" fill="#f6f4ee">Management</text>
+  <text x="90" y="468" font-family="Arial, sans-serif" font-size="22" fill="#f6f4eeaa">Attendance · Loss calculation · Absenteeism forecast engine</text>
+  <g font-family="'Courier New', monospace" font-size="16" fill="#4ecf72">
+    <rect x="90" y="510" width="130" height="34" rx="17" fill="none" stroke="#4ecf7255"/>
+    <text x="112" y="532">Node.js</text>
+    <rect x="235" y="510" width="155" height="34" rx="17" fill="none" stroke="#4ecf7255"/>
+    <text x="257" y="532">PostgreSQL</text>
+    <rect x="405" y="510" width="110" height="34" rx="17" fill="none" stroke="#4ecf7255"/>
+    <text x="427" y="532">React</text>
+    <rect x="530" y="510" width="160" height="34" rx="17" fill="none" stroke="#4ecf7255"/>
+    <text x="552" y="532">Sequelize</text>
+  </g>
+</svg>

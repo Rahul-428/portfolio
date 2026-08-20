@@ -2,11 +2,17 @@ import React from 'react'
 import { Link, useParams, Navigate } from 'react-router-dom'
 import { useContentStore } from '../context/ContentContext.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
+import usePageMeta from '../hooks/usePageMeta.js'
 
 export default function CategoryDetail() {
   const { categorySlug } = useParams()
   const { content } = useContentStore()
   const category = content.categories.find((c) => c.slug === categorySlug)
+
+  usePageMeta(
+    category ? category.name : 'Projects',
+    category ? `${category.name} projects by Rahul Mathur. ${category.description || ''}` : ''
+  )
 
   if (!category) return <Navigate to="/projects" replace />
 

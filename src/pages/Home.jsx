@@ -2,10 +2,16 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { useContentStore } from '../context/ContentContext.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
+import usePageMeta from '../hooks/usePageMeta.js'
 
 export default function Home() {
   const { content } = useContentStore()
   const { home, categories, projects, site } = content
+
+  usePageMeta(
+    null, // home page uses the base title from index.html
+    'Rahul Mathur — Full-stack and mobile app developer based in Bhilwara, Rajasthan. Building enterprise web apps, HR systems, and cross-platform mobile apps with React, Node.js, PHP, and React Native.'
+  )
 
   const featuredProjects = projects.filter((p) => p.featured).slice(0, 4)
 

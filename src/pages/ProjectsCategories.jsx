@@ -1,10 +1,16 @@
 import React from 'react'
 import { useContentStore } from '../context/ContentContext.jsx'
 import CategoryCard from '../components/CategoryCard.jsx'
+import usePageMeta from '../hooks/usePageMeta.js'
 
 export default function ProjectsCategories() {
   const { content } = useContentStore()
   const { categories, projects } = content
+
+  usePageMeta(
+    'Projects',
+    'Browse all projects by Rahul Mathur — web software, mobile apps, UX/UI design, and more.'
+  )
 
   return (
     <div className="container-page py-16 md:py-24">

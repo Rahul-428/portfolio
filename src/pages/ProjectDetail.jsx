@@ -2,6 +2,7 @@ import React from 'react'
 import { Link, useParams, Navigate } from 'react-router-dom'
 import { useContentStore } from '../context/ContentContext.jsx'
 import CaseStudySection from '../components/CaseStudySection.jsx'
+import usePageMeta from '../hooks/usePageMeta.js'
 
 export default function ProjectDetail() {
   const { categorySlug, projectSlug } = useParams()
@@ -10,6 +11,11 @@ export default function ProjectDetail() {
   const category = content.categories.find((c) => c.slug === categorySlug)
   const project = content.projects.find(
     (p) => p.slug === projectSlug && p.categoryId === category?.id
+  )
+
+  usePageMeta(
+    project ? project.title : 'Project',
+    project ? project.shortDescription : ''
   )
 
   if (!category || !project) return <Navigate to="/projects" replace />
