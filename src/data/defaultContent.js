@@ -6,15 +6,15 @@ const defaultContent = {
   // Bump this whenever defaultContent.js's projects/categories/etc change in
   // a way that should override what's already cached in a visitor's browser
   // (see src/utils/storage.js and ContentContext.jsx for how this is used).
-  seedVersion: 3,
+  seedVersion: 4,
 
   site: {
-    title: 'Aria Voss',
-    tagline: 'Product Designer & Full-Stack Developer',
-    logoText: 'AV.',
-    email: 'hello@ariavoss.com',
-    phone: '+1 (555) 012-4488',
-    location: 'Bengaluru, India',
+    title: 'Rahul Mathur',
+    tagline: 'Full-Stack Developer & Mobile App Developer',
+    logoText: 'RM.',
+    email: 'rahulmathur04rm@gmail.com',
+    phone: '+91 89495 76772',
+    location: 'Bhilwara, Rajasthan',
     resumeUrl: '',
     social: {
       github: 'https://github.com',
@@ -28,18 +28,18 @@ const defaultContent = {
 
   home: {
     heroEyebrow: 'Portfolio — 2026',
-    heroTitle: 'I build interfaces that earn their keep.',
+    heroTitle: 'I build software that solves real problems.',
     heroSubtitle:
-      'A product designer and developer working across web software, mobile apps, and brand-led design systems. Selected work below.',
+      'A full-stack developer and mobile app developer working across web applications, HR & compliance systems, and cross-platform mobile apps. Selected work below.',
     heroImage:
       'https://images.unsplash.com/photo-1522199755839-a2bacb67c546?q=80&w=1600&auto=format&fit=crop',
     aboutHeading: 'About',
     aboutText:
-      'I partner with startups and studios to design and ship products end to end — research, interface design, and the code that puts it in front of real users. My work sits at the intersection of craft and speed.',
+      'I design and build production-grade software end to end — from database schema and backend API to the UI that non-technical users actually enjoy using. My work spans internal enterprise tools, mobile apps, and analytics dashboards, all with a focus on reliability, clean architecture, and usability.',
     stats: [
-      { label: 'Years experience', value: '8' },
-      { label: 'Projects shipped', value: '46' },
-      { label: 'Happy clients', value: '31' },
+      { label: 'Projects shipped', value: '8+' },
+      { label: 'Technologies used', value: '20+' },
+      { label: 'Domains covered', value: '5' },
     ],
     skills: [
       'React',
@@ -99,6 +99,9 @@ const defaultContent = {
   ],
 
   projects: [
+    // ─────────────────────────────────────────────────────────
+    // WEB SOFTWARE
+    // ─────────────────────────────────────────────────────────
     {
       id: 'proj-fire-asset',
       slug: 'fire-asset-compliance-suite',
@@ -106,46 +109,49 @@ const defaultContent = {
       categoryId: 'cat-web-software',
       coverImage: '/project-images/fire-asset-cover.svg',
       shortDescription:
-        'A full-stack system for tracking fire-safety equipment inspections via QR codes, with a web admin dashboard and a mobile scanner app.',
+        'A full-stack fire-safety compliance platform: QR-code asset registry, offline-capable mobile scanner app, and a real-time web admin dashboard — replacing paper inspection logs with a single auditable system.',
       briefing:
-        'Fire Asset is a full-stack fire-safety compliance platform that replaces paper-based extinguisher and hydrant inspection logs with a QR-code-driven workflow, spanning a web admin dashboard and a mobile scanner app. It covers the full lifecycle: registering assets, scheduling inspections, capturing field data (including offline), and producing audit-ready reports.',
+        'Fire Asset is a multi-component fire-safety compliance platform that replaces paper extinguisher and hydrant inspection logs with a QR-code-driven workflow spanning a Node.js/PostgreSQL backend API, a React web admin dashboard, and a React Native mobile scanner app. It covers the full asset lifecycle: registration, scheduled inspections, offline field capture, automatic sync, and audit-ready PDF/Excel exports.',
       problemContext:
-        "Organizations responsible for fire-safety equipment across multiple buildings typically track inspections on paper checklists or spreadsheets. Inspection due dates get missed, records are scattered across locations, and there's no single source of truth for auditors or facility managers to check compliance status at a glance.",
+        "Organizations responsible for fire-safety equipment across multiple buildings typically track inspections on paper checklists or spreadsheets. Inspection due dates get missed, records are scattered across locations, and there's no single source of truth for auditors or facility managers to check compliance status at a glance. When an audit arrives, reconstructing a clean history from paper logs and email threads is slow and error-prone.",
       targetUsers:
-        'Facility managers and compliance officers who need visibility across every building and unit; field inspection technicians who physically check each asset; and auditors who need historical inspection records for regulatory compliance.',
+        'Facility managers and compliance officers who need visibility across every building and unit; field inspection technicians who physically check each asset in basements, stairwells, and service areas with poor connectivity; and auditors who need reliable, timestamped historical inspection records for regulatory compliance.',
       challenge:
-        "The core challenge was building a system that works reliably in the field — often basements, stairwells, or areas with poor connectivity — while still giving management a real-time, accurate view back at the office. The mobile app had to function fully offline and sync safely afterward without creating duplicate or conflicting records, while the web dashboard needed to aggregate data across many buildings without turning into an unusable data dump.",
+        "The core challenge was building a system that works reliably in the field — often areas with poor or no connectivity — while still giving management a real-time, accurate view back at the office. The mobile app had to function fully offline and sync safely afterward without creating duplicate or conflicting records. On the web side, the dashboard needed to surface exceptions (overdue assets, upcoming inspections) rather than burying them in a raw data table.",
       solutionApproach:
-        'I split the system into three coordinated pieces: a QR-code-based asset registry as the single identity for every physical item, an offline-first mobile scanner app for field data capture, and a web admin dashboard for oversight and reporting. Each asset is registered once and assigned a unique QR code; every subsequent inspection or service event logs against that code, building a permanent audit trail without re-entering asset details each time.',
+        'The system is split into three coordinated pieces: a QR-code-based asset registry as the single identity for every physical item, an offline-first React Native scanner app for field data capture, and a React web admin dashboard for oversight and reporting. Each asset is registered once and assigned a unique QR code; every inspection or service event logs against that code, building a permanent audit trail without re-entering asset details. The Express/PostgreSQL backend uses Sequelize migrations, JWT access/refresh tokens, and a scope service that filters rows by unit for role-based data isolation.',
       keyFeatures: [
-        'QR code generation & scanning for every registered asset',
-        'Offline-first inspection capture with automatic sync once back online',
-        'Multi-level location hierarchy: organizations → buildings → units → assets',
+        'QR code generation & scanning for every registered asset (one code, permanent identity)',
+        'Offline-first mobile inspection capture with automatic background sync on reconnect',
+        'Multi-level location hierarchy: organizations → buildings → units → individual assets',
         'Inspection & service history log per asset with photo attachments',
-        'Real-time dashboard of asset status and overdue inspections',
-        'Role-based access control with JWT authentication',
-        'Scheduled reminder notifications for upcoming inspections',
-        'Excel/PDF export for compliance reporting and audits',
-        'Full audit log of every change made in the system',
+        'Real-time web dashboard surfacing overdue and upcoming inspections as exceptions, not buried in tables',
+        'Role-based access control with JWT authentication (field tech / facility manager / super admin)',
+        'Scheduled push notifications for upcoming inspection due dates',
+        'PDF and Excel export for compliance reports and audits',
+        'Full audit log of every record change with actor, timestamp, and before/after values',
+        'Swagger/OpenAPI documentation for the full backend API',
       ],
       uxDecisions:
-        "On mobile, I prioritized speed: scanning a code immediately surfaces that asset's history and drops the inspector into a short status form rather than a long checklist, since most inspections are routine passes. Offline actions are visually flagged as \"pending sync\" so field staff always know what hasn't reached the server yet. On the web dashboard, the landing view is built around exceptions — overdue and upcoming inspections surface first, with drill-down into individual buildings or assets rather than one long table.",
+        "On mobile, the priority is speed: scanning a QR code immediately surfaces that asset's last inspection status and drops the technician into a short status form, not a long checklist — most inspections are routine passes. Offline-queued actions are visually flagged as 'pending sync' so field staff always know what hasn't reached the server. On the web dashboard, the landing view is built around exceptions: overdue and upcoming inspections surface immediately, with drill-down into buildings or individual assets rather than one long flat table.",
       frontendEngineering:
-        'The admin web app is built with React + Vite, using TanStack Query to manage server state (caching, background refetching, optimistic updates against the Express API) and Zustand for lightweight local UI state. Recharts powers the dashboard visualizations, and Tailwind CSS drives a consistent design system across tables, forms, and charts. The mobile scanner app uses Expo camera APIs for QR scanning and a local-first data layer that queues inspection records while offline, retrying sync automatically on reconnect.',
+        'The web admin is built with React + Vite, using TanStack Query for server-state management (caching, background refetch, optimistic updates) and Zustand for UI-local state. Recharts powers dashboard visualizations. The mobile scanner uses Expo camera APIs for QR reading and a local-first data layer that queues inspection records while offline, retrying sync automatically on reconnect. The backend is Express 5 + Sequelize + PostgreSQL, following a custom migration runner convention (numbered *.migration.js files executed on startup) instead of sequelize-cli, with rate limiting, Helmet, and CORS locked to the configured origin.',
       resultsImpact:
-        "The result is a single system that replaces disconnected paper logs with one auditable record per asset, viewable in real time regardless of which building or technician logged it. I'm framing this in terms of what was actually built rather than invented metrics — a working, offline-capable, multi-tenant compliance system spanning a Node/Postgres backend, a React web app, and a React Native mobile app, architected so each piece can evolve independently.",
+        'The result is a single system replacing disconnected paper logs with one auditable record per asset, viewable in real time regardless of which building or technician logged it — an offline-capable, multi-tenant compliance platform spanning three separate codebases (Node/PostgreSQL API, React web, React Native mobile) architected so each piece can evolve independently.',
       client: 'Independent Product',
       date: '2026-05-01',
       role: 'Full-Stack Developer',
-      tools: ['Node.js', 'Express', 'PostgreSQL', 'Sequelize', 'React', 'Vite', 'React Query', 'React Native', 'Expo', 'QR Codes'],
+      tools: ['Node.js', 'Express', 'PostgreSQL', 'Sequelize', 'React', 'Vite', 'TanStack Query', 'Recharts', 'Zustand', 'React Native', 'Expo', 'JWT', 'QR Codes', 'Swagger'],
       skillsDemonstrated: [
-        'Full-stack architecture (Node.js/Express API + PostgreSQL data modeling)',
-        'Offline-first mobile data sync design',
-        'REST API design with JWT authentication & role-based access',
+        'Full-stack architecture: Node.js/Express REST API + PostgreSQL data modeling',
+        'Offline-first mobile data sync design (queue-and-retry pattern)',
+        'JWT authentication with access/refresh token rotation',
+        'Role-based access control with unit-scoped data isolation',
         'React data-dashboard development (TanStack Query, Recharts)',
         'React Native / Expo camera & QR integration',
-        'Relational schema design for multi-tenant, multi-location data',
-        'Report generation (Excel/PDF export)',
+        'Relational schema design for multi-tenant, multi-location systems',
+        'PDF and Excel report generation',
+        'API documentation with Swagger/OpenAPI',
       ],
       gallery: ['/project-images/fire-asset-cover.svg'],
       liveUrl: '',
@@ -159,44 +165,53 @@ const defaultContent = {
       categoryId: 'cat-web-software',
       coverImage: '/project-images/abhivyakti-portal-cover.svg',
       shortDescription:
-        'A bilingual (Hindi/English) employee suggestion-box portal with voice-to-text input and an analytics-driven admin dashboard.',
+        'A bilingual (Hindi/English) employee suggestion-box portal with voice-to-text input, image attachments, a reward-tracking system, and role-scoped admin dashboards — built on PHP 8, MySQL, and a QR-based submission workflow.',
       briefing:
-        'Abhivyakti ("expression" in Hindi) is a bilingual employee suggestion-box portal that lets staff submit ideas in Hindi or English — by typing or by speaking — and gives management role-scoped dashboards to track, categorize, and act on what comes in.',
+        'Abhivyakti ("expression" in Hindi) is a bilingual employee suggestion-box web portal that lets staff submit ideas in Hindi or English — by typing or speaking — and gives management tiered, role-scoped dashboards to track, categorize, review, reward, and export suggestions. A QR code on each unit\'s notice board sends employees straight to the submission form without needing to remember a URL.',
       problemContext:
-        "Many organizations claim to want employee feedback, but the actual submission channel (a paper box, a generic email address) is slow, untrackable, and easy to ignore. Employees more comfortable in Hindi, or more comfortable speaking than typing, are further discouraged from participating, and management has no structured way to see patterns across departments or over time.",
+        "Most organizations want employee feedback but provide a channel (paper box, generic email) that's slow, untrackable, and easy to ignore. Employees more comfortable in Hindi, or who prefer speaking to typing, are further discouraged from participating, and management has no structured way to see patterns across departments, units, or time — suggestions pile up unread with no assignment or audit trail.",
       targetUsers:
-        'Frontline and office employees across departments who want to submit suggestions in their preferred language with minimal friction; Unit and Central Admins who triage submissions within their scope; and a Super Admin who needs an organization-wide view of volume, categories, and trends.',
+        'Frontline and office employees across departments who want to submit suggestions in their preferred language with minimal friction; Unit Admins who triage and update the status of submissions within their scope; Central Admins with cross-unit visibility; and a Super Admin who needs an organization-wide view of volume, categories, rewards, and trends.',
       challenge:
-        "The challenge was twofold: lower the barrier to submitting a suggestion as far as possible — language, typing ability, and attaching evidence should never be blockers — while giving admins enough structure and analytics to actually act on the volume of input rather than let it pile up unread.",
+        "The challenge was twofold: lower the barrier to submitting as far as possible — language, typing ability, and attaching evidence should never be blockers — while giving admins enough structure and analytics to act on the volume of input rather than let it pile up. A four-tier role model (Super Admin / Central Admin / Unit Admin / User) with per-unit data scoping also had to be enforced consistently across every page.",
       solutionApproach:
-        'I built a submission form supporting both Hindi and English with live voice-to-text transcription via the Web Speech API, so employees can dictate a suggestion instead of typing it. Image evidence can be dragged in from desktop or captured directly from a phone camera. On the admin side, a three-tier role model (Super Admin / Central Admin / Unit Admin) scopes what each admin sees, backed by dashboards with live counts, category breakdowns, and month-over-month trend charts.',
+        'I built a short, single-step submission form supporting Hindi and English with live voice-to-text transcription via the Web Speech API, so employees can dictate rather than type. Image evidence can be dragged in from desktop or captured directly from a phone camera. On the admin side, a three-tier role hierarchy scopes what each admin sees, backed by dashboards with live counts, category breakdowns, and month-over-month trend charts. A QR code printed per unit links straight to the submission form, removing the need to distribute or remember a URL. A reward system lets admins track and recognize the most active contributors.',
       keyFeatures: [
-        'Bilingual submission form (Hindi & English)',
-        'Voice-to-text suggestion input via the Web Speech API',
+        'Bilingual submission form (Hindi & English, switchable mid-session)',
+        'Voice-to-text suggestion input via Web Speech API (real-time transcription)',
         'Drag-and-drop or mobile-camera image attachments',
-        'Role-scoped dashboards: Super Admin, Central Admin, Unit Admin',
-        'Live statistics and Chart.js visualizations by department and category',
-        'Monthly trend analysis of suggestion volume',
-        'Searchable, sortable, exportable suggestion tables (DataTables)',
-        'CSRF-protected forms, bcrypt password hashing, and session timeouts',
+        'QR code per unit linking directly to the submission form — no URL to remember',
+        'Four-tier role model: Super Admin / Central Admin / Unit Admin / User',
+        'Role-scoped dashboards with live suggestion counts and status breakdowns',
+        'Chart.js visualizations: category breakdown, monthly volume trends, department-wise stats',
+        'Suggestion lifecycle management: Pending → Under Review → Approved / Rejected',
+        'Reward and recognition tracking for top contributors',
+        'Searchable, sortable, paginated suggestion tables (DataTables)',
+        'CSV and printable-HTML (PDF via browser print) export for audit and reporting',
+        'Admin-managed departments, positions, and units',
+        'Password reset request workflow',
+        'CSRF-protected forms, bcrypt password hashing, session timeouts, and XSS sanitization',
       ],
       uxDecisions:
-        "The submission flow is a single, short form rather than a multi-step wizard, to remove every possible excuse not to submit an idea. Voice input sits right next to the text field rather than behind a settings toggle, so it reads as an equally first-class way to respond rather than an accessibility afterthought. On the admin side, SweetAlert2 confirmation modals replace default browser alerts for a calmer feel on status-changing actions.",
+        "The submission flow is a single, short form rather than a multi-step wizard — every extra click is one more reason not to submit. Voice input sits next to the text field as a first-class input method, not hidden in an accessibility menu. On the admin side, SweetAlert2 confirmation modals replace browser alerts for status-changing actions, and DataTables keep large volumes of suggestions searchable without a page reload. The QR code delivery means even employees who never bookmark the portal can reach it instantly from any notice board.",
       frontendEngineering:
-        'Built on PHP 8 with Bootstrap 5 for a responsive layout, and JavaScript/jQuery driving the interactive pieces — live voice transcription, DataTables for sortable/searchable admin tables, and Chart.js for analytics. On the backend, every database interaction goes through PDO prepared statements, every form carries a CSRF token, and all user-submitted text is sanitized against XSS before storage or display.',
+        'Built on PHP 8 with MySQL for data persistence, Bootstrap 5 for a responsive mobile-friendly layout, and vanilla JavaScript/jQuery for interactive features — voice transcription, DataTables, live chart updates, and drag-and-drop uploads. Every database interaction uses PDO prepared statements; every form carries a CSRF token; all user-submitted text is sanitized before storage or display.',
       resultsImpact:
-        "The concrete outcome is a functioning suggestion pipeline: employees can submit an idea in under a minute in the language and input method they're most comfortable with, and admins get a structured, filterable view instead of an inbox of unread emails. This is a technical build I can walk through end to end, from the voice-input integration to the role-based reporting layer.",
+        'The concrete result is a functioning suggestion pipeline: employees can submit an idea in under a minute in their preferred language and input method, and admins get a structured, filterable, exportable view instead of a physical inbox or email chain. The QR delivery and voice input specifically address the two biggest friction points identified during design — forgetting the URL and preferring spoken to typed input.',
       client: 'Independent Product',
-      date: '2026-03-15',
+      date: '2026-05-15',
       role: 'Full-Stack Developer',
-      tools: ['PHP 8', 'MySQL', 'Bootstrap 5', 'JavaScript', 'Chart.js', 'DataTables', 'Web Speech API'],
+      tools: ['PHP 8', 'MySQL', 'Bootstrap 5', 'JavaScript', 'jQuery', 'Chart.js', 'DataTables', 'Web Speech API', 'QR Code', 'PHPMailer'],
       skillsDemonstrated: [
-        'PHP/MySQL backend development with secure coding practices',
-        'Web Speech API integration for real-time transcription',
-        'Role-based access control design (3-tier admin hierarchy)',
-        'Data visualization (Chart.js) and tabular UI (DataTables)',
-        'Bilingual/localized UI design',
-        'Security hardening: CSRF, prepared statements, password hashing, XSS sanitization',
+        'PHP 8 / MySQL backend development with secure coding practices',
+        'Web Speech API integration for real-time voice transcription',
+        'Four-tier role-based access control with unit-scoped data isolation',
+        'Data visualization with Chart.js (trend, category, department charts)',
+        'Tabular UI with DataTables (search, sort, paginate, export)',
+        'Bilingual / localized UI design',
+        'QR code delivery mechanism for frictionless mobile access',
+        'Security hardening: CSRF tokens, PDO prepared statements, bcrypt, XSS sanitization',
+        'CSV and printable-HTML export pipelines',
       ],
       gallery: ['/project-images/abhivyakti-portal-cover.svg'],
       liveUrl: '',
@@ -210,42 +225,46 @@ const defaultContent = {
       categoryId: 'cat-web-software',
       coverImage: '/project-images/staff-goodwork-cover.svg',
       shortDescription:
-        'A multi-unit HR portal that automates overtime calculation, approvals, and payroll reporting for organizations with several branches.',
+        'A multi-unit HR portal that automates overtime calculation (daily → hourly → OT rate formula with a 4-hour minimum threshold), with three-tier role-based access, CSV bulk import, and payroll-ready exports.',
       briefing:
-        'Staff GoodWork is an HR and payroll portal that automates overtime calculation and reporting for organizations running multiple business units, replacing manual spreadsheet-based OT tracking with a rule-based, auditable system.',
+        'Staff GoodWork is a PHP/MySQL HR portal that automates overtime calculation and reporting for organizations running multiple business units. It encodes the payroll formula (monthly salary → daily rate → hourly rate → OT rate, with a 4-hour minimum payable threshold) so every entry is calculated consistently, and it gives three tiers of admin (Super Admin / Central Admin / Unit Admin) appropriately scoped access to data and reports.',
       problemContext:
-        "Calculating overtime pay by hand across dozens or hundreds of employees, each with different monthly salaries, is repetitive and error-prone — a single wrong formula in a spreadsheet cell can mispay an entire unit for a month, with no clean audit trail of who approved what.",
+        "Calculating overtime pay by hand across dozens or hundreds of employees — each with a different monthly salary, shift, and weekly-off policy — is repetitive and error-prone. A single wrong formula in a shared spreadsheet can mispay an entire unit for a month, with no clean audit trail of who entered what or when. When HR operates across multiple branches, the problem compounds: each branch may be tracking OT in their own format with no consistent record for central payroll.",
       targetUsers:
-        "HR and payroll administrators at the unit level who log and manage overtime for their own branch's employees; Central and Super Admins who need cross-unit visibility for payroll consolidation and policy control; and finance teams who consume the exported reports.",
+        "Unit Admins who log and manage overtime for their own branch's employees day-to-day; Central Admins who need cross-unit visibility for consolidated payroll; Super Admins who manage the full system including master data, user creation, and all units; and finance teams who consume the monthly payroll exports.",
       challenge:
-        "The challenge was encoding a real payroll rule — converting a monthly salary into a daily rate, then an hourly rate, then an overtime rate, with a 4-hour minimum payable threshold — into a system unit-level staff can use correctly without understanding the underlying formula, while keeping each unit's data properly isolated from other branches.",
+        "The challenge was encoding the real payroll rule — convert monthly basic salary ÷ 30 to a daily rate, ÷ 8 for hourly, × 2 for OT rate, with a 4-hour minimum payable threshold if actual OT is between 0 and 4 hours — into a system that Unit Admin staff can use correctly without understanding the formula, while keeping each unit's data isolated from other branches and giving higher roles an aggregated view.",
       solutionApproach:
-        'I implemented the OT calculation as a single, centralized formula the portal applies automatically the moment overtime hours are logged, removing any chance of manual arithmetic error. Access is scoped through a three-tier role system — Unit Admins only see their own branch, while Central and Super Admins get aggregated, cross-unit visibility — so the same portal serves both day-to-day data entry and organization-wide oversight.',
+        'The OT formula is implemented as a single centralized calculation applied automatically the moment overtime hours are logged — there is no manual rate entry at the data-entry step, removing any chance of arithmetic error. A three-tier role system (Super Admin / Central Admin / Unit Admin) scopes data visibility and management permissions, so the same portal serves branch-level data entry and organization-wide oversight without exposing other units\' records to Unit Admins. CSV bulk import allows units migrating from spreadsheets to onboard employee and overtime data in one step.',
       keyFeatures: [
-        'Automatic overtime pay calculation from monthly salary',
-        'Configurable daily → hourly → OT rate formula with minimum payable threshold',
-        'Three-tier role-based access (Super Admin / Central Admin / Unit Admin)',
-        'Unit-scoped data isolation for branch-level admins',
-        'CSV bulk import for employee and overtime records',
-        'Employee statement and monthly payroll exports (CSV/PDF)',
-        'Full audit trail of overtime entries',
+        'Automatic OT pay calculation from monthly basic salary (formula: daily = salary ÷ 30, hourly = daily ÷ 8, OT rate = hourly × 2)',
+        '4-hour minimum payable OT threshold (actual OT 0–4 hrs rounds up to 4 payable hours)',
+        'Three-tier role-based access: Super Admin / Central Admin / Unit Admin',
+        'Unit-scoped data isolation — Unit Admins see only their assigned branch',
+        'Master data management: units, departments, sub-departments, positions, job bands, weekly-off policies',
+        'CSV bulk import for employees and overtime entries (template provided)',
+        'Employee statement export and monthly payroll CSV exports',
+        'PDF output via browser print dialog',
+        'Full audit trail of every data change (actor, action, before/after values)',
+        'Installer script for fast deployment on a new server',
       ],
       uxDecisions:
-        "Because this portal is used by HR staff who aren't necessarily technical, data entry screens stay close to how they already think about the job — enter hours worked, let the system handle the math — rather than exposing rate configuration on every screen. Bulk CSV import exists specifically so units migrating from spreadsheets aren't forced into painful one-by-one re-entry.",
+        "Data entry screens stay close to how HR staff already think about the job: enter the date and hours worked, let the portal do the math. The OT rate is never shown at the point of entry — only in the summary and export — so data-entry staff aren't tempted to override it. Bulk CSV import exists specifically so units migrating from spreadsheets don't face a painful one-by-one re-entry process.",
       frontendEngineering:
-        'Built with PHP and MySQL on the backend and a responsive, JavaScript-enhanced frontend, so it works comfortably on the lower-spec desktops and shared computers often found in HR back-offices, without depending on a heavy JS framework or a fast connection.',
+        'Built with PHP and MySQL, with a responsive JavaScript-enhanced frontend designed to work reliably on the lower-spec shared desktops typical in HR back-offices — no heavy JS framework dependency, no slow initial bundle load. The backend follows a clean separation of controllers, services, and helpers, with the OT formula centralized in a single calculation function so any future policy change (e.g. a new minimum threshold) is a one-line update.',
       resultsImpact:
-        "The portal turns a formula-and-spreadsheet-dependent monthly task into a consistent, rule-enforced process — every OT entry is calculated the same way, every time, with an exportable record for payroll and audit purposes. I'm presenting this as what was actually built (an automated, role-scoped OT engine with reporting) rather than claiming specific time or cost savings I can't verify.",
+        'The portal turns a formula-and-spreadsheet-dependent monthly task into a consistent, rule-enforced process: every OT entry is calculated the same way every time, with a full audit trail and exportable payroll record. The role-scoped design means a Unit Admin in one branch cannot see or affect another branch\'s data, while Central and Super Admins see the whole picture.',
       client: 'Independent Product',
-      date: '2026-06-01',
+      date: '2026-07-01',
       role: 'Full-Stack Developer',
-      tools: ['PHP', 'MySQL', 'JavaScript', 'CSV Import/Export'],
+      tools: ['PHP', 'MySQL', 'JavaScript', 'CSS', 'CSV Import/Export'],
       skillsDemonstrated: [
-        'PHP/MySQL application development',
-        'Business-rule/formula implementation (payroll logic)',
-        'Role-based access control across organizational hierarchy',
-        'CSV import/export pipelines',
-        'Report generation for non-technical end users',
+        'PHP/MySQL application development with clean MVC structure',
+        'Business-rule / payroll formula implementation',
+        'Three-tier role-based access control with unit-scoped isolation',
+        'CSV bulk import and export pipelines',
+        'Audit trail design and implementation',
+        'Report generation for non-technical end users (CSV, PDF)',
       ],
       gallery: ['/project-images/staff-goodwork-cover.svg'],
       liveUrl: '',
@@ -284,7 +303,7 @@ const defaultContent = {
       frontendEngineering:
         "Built with PHP and MySQL, using PHPMailer for reliable transactional email delivery and jQuery for the interactive front-desk UI. Multi-branch mail configuration is handled through separate, per-location mail scripts, keeping each facility's notification routing independent and easy to adjust without affecting other branches.",
       resultsImpact:
-        "The system replaces an untrackable paper logbook with a structured, searchable digital record and near-instant host notification — a concrete operational improvement over the manual process, presented here as the working system it is rather than with an unverifiable adoption metric.",
+        "The system replaces an untrackable paper logbook with a structured, searchable digital record and near-instant host notification — a concrete operational improvement over the manual process.",
       client: 'Independent Product',
       date: '2025-11-20',
       role: 'Full-Stack Developer',
@@ -301,48 +320,184 @@ const defaultContent = {
       featured: false,
     },
     {
+      id: 'proj-labor-management',
+      slug: 'labor-management-system',
+      title: 'Labor Management System — Attendance, Loss & Forecast Engine',
+      categoryId: 'cat-web-software',
+      coverImage: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1200&auto=format&fit=crop',
+      shortDescription:
+        'A full-stack Node.js/PostgreSQL + React system for multi-unit labor attendance tracking, automated financial-loss calculation, and a rule-based absenteeism forecast engine driven by origin-risk calendars (festivals, crops, elections, weather).',
+      briefing:
+        'Labor Management System is a multi-phase enterprise platform for industrial organizations that tracks daily workforce attendance across units and shifts, calculates financial losses from absenteeism using a pluggable formula engine, and forecasts future absence risk for the next 7/15/30 days based on employees\' home-state origin and upcoming calendar events (festivals, crop seasons, marriage seasons, elections, weather). The backend is an Express 5 + Sequelize + PostgreSQL API; the frontend is a React + Vite admin dashboard.',
+      problemContext:
+        "Large industrial plants operating across multiple units with hundreds or thousands of laborers — many migrant workers from specific home states — face predictable but unmanaged seasonal absenteeism spikes. Festival seasons, crop harvests, marriage seasons, and elections in workers\' home states cause predictable spikes, but without a system to correlate workforce origin data with calendar events, HR has no advance warning to arrange contractor backup or adjust production targets.",
+      targetUsers:
+        'Super Admins and Centralized Admins who manage the full organization and all units; Unit Admins who mark and manage attendance for their assigned unit; HR and production planning teams who use forecasts to prepare contractor backup in advance; and finance teams who track and export labor-loss data for cost analysis.',
+      challenge:
+        "The core technical challenge was building a risk-forecast engine that joins employee home-state data with five different origin-risk calendars (festival, marriage, crop, election, weather), each with different date structures and scopes, and produces an actionable 7/15/30-day forecast per department and unit — with a transparency endpoint showing exactly which employees are driving a given risk score and why. A secondary challenge was the pluggable financial-loss formula: the formula for converting absent hours into a monetary loss value varies by organization and needed to be database-configurable rather than hardcoded.",
+      solutionApproach:
+        'The system is built in two major slices. Slice 1 covers the full 33-table migration set, all Sequelize models and associations, JWT auth with access/refresh tokens, user and master-data management (organizations, units, departments, sections, shifts, designations, skills, contractors), employee records with exit tracking, single and bulk attendance marking, and a nightly cron that rolls raw attendance into daily summaries and labor-loss entries using a pluggable calculation method stored in the database. Slice 2 adds the Forecast Engine: CRUD for all five risk calendars, an Excel importer for the real HR calendar workbook, a state-code mapping service that bridges full state names in the crop calendar to short codes on employee records, a live risk-mapping service joining employees to upcoming calendar events, and a nightly forecast job generating risk scores and automatic alerts when the at-risk workforce percentage crosses 15/30/50% thresholds.',
+      keyFeatures: [
+        'Full attendance management: single-entry and bulk marking, daily and monthly summaries',
+        'Pluggable financial-loss calculation (formula stored in DB as JSONB, currently supports shortage_x_rate and production_value_lost methods)',
+        'Nightly cron: rolls attendance into summaries + computes labor-loss entries automatically',
+        'Five origin-risk calendars: festival, marriage season, crop season, election, weather',
+        'Excel importer for HR calendar workbook (re-runnable when HR sends updates)',
+        'State-name-to-code mapping service for accurate origin → calendar joins',
+        'Forecast Engine v1 (rule-based): 7/15/30-day per-department and unit-level forecasts',
+        'Automatic alerts at 15%, 30%, and 50% at-risk workforce thresholds',
+        'Transparency endpoint: shows exactly which employees drive a given forecast and by which event',
+        'Full master-data management: organizations, units, departments, sections, shifts, designations, skills, contractors',
+        'UUID primary keys, JWT access/refresh tokens, rate limiting, CORS, Helmet security headers',
+        'Swagger/OpenAPI documentation for all endpoints',
+        'Deployment guide for Windows Server 2016 / XAMPP / Apache reverse proxy with PM2',
+      ],
+      uxDecisions:
+        "The forecast transparency endpoint was a deliberate design decision: telling a Unit Admin '38% at risk next week' with no explanation is useless — they need to know which employees, from which states, because of which event, so they can take specific action (arrange contractors, call the crew leader, adjust targets). The API response includes a per-employee breakdown so the frontend can surface that detail rather than just a risk percentage.",
+      frontendEngineering:
+        'The backend is Express 5 + Sequelize + PostgreSQL, using a custom migration runner (numbered *.migration.js files executed on startup) rather than sequelize-cli, for simpler deployment on the target Windows Server environment. Rate limiting, Helmet, and a strict CORS origin guard are in place. The nightly cron runs at 01:00 for attendance rollup and 01:30 for forecast generation, sequenced so the forecast always works from fresh summarized data.',
+      resultsImpact:
+        'The result is a system that transforms an unmanaged, reactive absenteeism problem into a measurable, forecastable one: HR can see which departments carry the most risk in the next 30 days, down to the specific calendar event driving it, and act in advance rather than scrambling the morning of a shortage.',
+      client: 'Enterprise Internal Tool',
+      date: '2026-08-01',
+      role: 'Full-Stack Developer',
+      tools: ['Node.js', 'Express 5', 'PostgreSQL', 'Sequelize', 'React', 'Vite', 'JWT', 'Swagger', 'Excel Import', 'Cron Jobs'],
+      skillsDemonstrated: [
+        'Enterprise-grade REST API design (Express 5, 33-table schema, Sequelize ORM)',
+        'Pluggable business-rule engine (JSONB-configured formula dispatch)',
+        'Multi-source calendar data integration and state-code mapping',
+        'Rule-based forecast and alerting engine design',
+        'Nightly cron job orchestration for data rollup and forecast generation',
+        'JWT auth with access/refresh token rotation',
+        'Excel workbook parsing and data import (re-runnable importers)',
+        'API documentation with Swagger/OpenAPI',
+        'Windows Server + Apache reverse proxy deployment (PM2)',
+      ],
+      gallery: [
+        'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1200&auto=format&fit=crop',
+      ],
+      liveUrl: '',
+      repoUrl: '',
+      featured: true,
+    },
+    {
+      id: 'proj-employee-event-reminder',
+      slug: 'employee-event-reminder',
+      title: 'Employee Event Reminder — Birthday & Anniversary Email System',
+      categoryId: 'cat-web-software',
+      coverImage: 'https://images.unsplash.com/photo-1513128034602-7814ccaddd4e?q=80&w=1200&auto=format&fit=crop',
+      shortDescription:
+        'A self-contained PHP 8 application that tracks employee birthdays, marriage anniversaries, and work anniversaries across business units and automatically sends personalized reminder emails to both the employee and all their unit colleagues — with per-unit sender identity, idempotent delivery, and customizable email templates.',
+      briefing:
+        'Employee Event Reminder is a PHP 8 web application and CLI cron tool that automatically sends two kinds of email for each employee life event (birthday, marriage anniversary, work anniversary): a warm personal wishing email to the employee themselves, and individual notification emails to every active colleague in the same unit. Each unit can have its own From address, and all templates are editable through the admin portal with named placeholders ({{employee_name}}, {{years_completed}}, etc.).',
+      problemContext:
+        "Large organizations with hundreds of employees across multiple units have no reliable way to ensure every birthday, work anniversary, or marriage anniversary is acknowledged — manually tracking these in a spreadsheet and remembering to send emails every day is a task that inevitably gets forgotten, especially for employees in other units or cities.",
+      targetUsers:
+        "HR administrators who manage employee records and reminder settings across the organization; Unit-level HR staff who manage their own unit's employees; and every employee who benefits from being wished on their event day — and from knowing when a colleague's event is coming up.",
+      challenge:
+        "The key technical challenge was designing idempotent delivery: the daily reminder script runs every 5–10 minutes (not just once at midnight), so it must check whether each (employee, event type, date, recipient) combination has already been sent before sending — re-running never double-sends. A secondary challenge was per-unit sender identity: HQ reminders should come from a central HR mailbox, while each branch unit's reminders come from that branch's own HR mailbox.",
+      solutionApproach:
+        'Every sent email is logged in an email_logs table keyed on (employee, event type, date, recipient). The cron script checks this table before sending — if a log entry exists for today, it skips. This makes running the cron every 5 minutes safe: it only acts once per event per recipient per day, regardless of how many times it runs. Per-unit sender identity is configured on each Unit record (sender email + name), falling back to the global SMTP configuration if none is set. All email content is editable through the portal via a template system with named placeholders replaced at send time.',
+      keyFeatures: [
+        'Tracks three event types: birthday, marriage anniversary, work anniversary',
+        'Two email types per event: SELF (personal wish to the employee) and OTHERS (individual notification to every unit colleague — no CC/BCC)',
+        'Per-unit From address and sender name (overrides global SMTP default)',
+        'Idempotent delivery: email_logs table prevents any duplicate sends regardless of cron frequency',
+        'Editable email templates with named placeholders ({{employee_name}}, {{spouse_name}}, {{years_completed}}, etc.)',
+        'Configurable send time per reminder type (schedule each type at a different hour)',
+        'SAME_UNIT or ALL_UNITS recipient scope per reminder type',
+        'Employee bulk import via Excel (with column-mapping documentation)',
+        'Multi-unit, multi-department, sub-department hierarchy',
+        'Role-based access: superadmin, centraladmin, unit_admin with scoped permissions',
+        'Audit log for all admin actions',
+        'Email Logs view in admin portal for delivery history and troubleshooting',
+        'Rate-limited login (5 failed attempts → 15-minute lockout)',
+        'CSRF protection, bcrypt passwords, parameterized queries throughout',
+        'CLI-safe migrate.php, seed.php, and health.php (refuse HTTP requests)',
+      ],
+      uxDecisions:
+        "The two-email design (one to the employee, one to each colleague individually rather than CC/BCC) was a deliberate choice: BCC lists feel impersonal and expose the recipient list to any email client that shows headers. Individual emails let each colleague feel they're being personally informed. The configurable send time per reminder type lets HR schedule birthday wishes at 9 AM and work-anniversary notices at a different time, matching the organization's communication norms.",
+      frontendEngineering:
+        "Built on PHP 8.0+ (intentionally avoiding 8.1+-only syntax for broad XAMPP compatibility), MySQL/MariaDB, and PHPMailer 7.1.1 vendored directly — no Composer required. The application follows a clean MVC structure with a custom router, centralized authorization, and repository classes for all database access. Migrations run via CLI only (not over HTTP), with a dedicated limited-privilege database user for day-to-day operation.",
+      resultsImpact:
+        "The system ensures every employee event is acknowledged on the correct day, consistently, without anyone having to remember to do it — and that every colleague in the unit is personally notified, not just CC'd on a group email. The idempotent delivery design means it can be scheduled aggressively (every 5 minutes) without any risk of duplicate sends.",
+      client: 'Independent Product',
+      date: '2026-08-16',
+      role: 'Full-Stack Developer',
+      tools: ['PHP 8', 'MySQL', 'PHPMailer', 'JavaScript', 'Excel Import', 'Cron / Task Scheduler'],
+      skillsDemonstrated: [
+        'PHP 8 MVC application architecture with custom router and DI',
+        'Idempotent transactional email delivery design',
+        'Per-tenant sender identity and SMTP configuration',
+        'Editable email template system with named placeholders',
+        'Excel employee bulk import with validation',
+        'Role-based access control with permission-scoped views',
+        'CLI-safe database migration and seeding tools',
+        'Cron job design for scheduled, idempotent background tasks',
+        'Security hardening: CSRF, rate-limited login, bcrypt, parameterized queries',
+      ],
+      gallery: [
+        'https://images.unsplash.com/photo-1513128034602-7814ccaddd4e?q=80&w=1200&auto=format&fit=crop',
+      ],
+      liveUrl: '',
+      repoUrl: '',
+      featured: true,
+    },
+    // ─────────────────────────────────────────────────────────
+    // MOBILE APPS
+    // ─────────────────────────────────────────────────────────
+    {
       id: 'proj-trade-mania',
       slug: 'trade-mania',
       title: 'Trade Mania — Trading & Market Signals App',
       categoryId: 'cat-mobile-app',
       coverImage: '/project-images/trade-mania-cover.svg',
       shortDescription:
-        'A cross-platform mobile app for tracking markets, with live charts, AI-assisted trade signals, and financial news.',
+        'A cross-platform React Native / Expo trading app with live market index data, AI-assisted trade signals, sentiment-tagged financial news, push notifications, OTP authentication, Firebase integration, and background news-check plugins.',
       briefing:
-        'Trade Mania is a cross-platform mobile app for retail traders, bringing live market charts, AI-assisted trade signals, curated financial news, and price alerts together in a single mobile-first experience.',
+        'Trade Mania is a cross-platform mobile app for retail traders built with React Native and Expo, delivering live market index data, an AI-assisted trade signal feed, sentiment-scored financial news (Bullish/Bearish/Neutral tags), price-alert push notifications, and OTP-based onboarding — all wired into a clean services layer and a Zustand store, with three custom Expo config plugins extending native capabilities.',
       problemContext:
-        'Retail traders typically juggle several separate apps — one for charts, one for news, a broker app for trading, maybe a messaging channel for "signals" — with no single place tying price action, news context, and alerts together on their phone.',
+        'Retail traders typically juggle several separate apps — one for charts, one for news, a broker app for trades, maybe a messaging channel for signals — with no single place tying price action, news context, and alerts together on their phone. Native push delivery without Expo\'s managed push service requires direct Firebase/APNs integration, which most ready-made solutions abstract away at the cost of flexibility.',
       targetUsers:
-        'Retail/self-directed traders who want to monitor markets and receive actionable signals from their phone, particularly those who want AI-assisted analysis rather than manually parsing raw charts themselves.',
+        'Retail and self-directed traders who want to monitor Indian market indices, receive AI-generated trade signals, stay current on market news with sentiment context, and get price alerts — all from a single, fast mobile app.',
       challenge:
-        'The challenge was structuring an app that could plug in several quite different data sources — live price feeds, an AI signals engine, a news feed, and push notifications — without those integrations complicating the UI layer, while keeping the app responsive on real devices.',
+        'Structuring an app that plugs several different data sources (live market feed, AI signals engine, news API, push notifications, SMS OTP) into a coherent UI layer without those integrations bleeding into screen components; and writing three custom Expo config plugins (background news check, voice notifications, native storage bridge, SMS OTP autofill) that extend native Android and iOS capabilities beyond what the managed workflow provides out of the box.',
       solutionApproach:
-        'I separated the app into a clean services layer (market data, news, AI signals, notifications) sitting behind the screens, so each data source can be swapped, mocked, or upgraded independently of the UI. Expo Router gives the app file-based, predictable navigation, and a Zustand store holds shared app state (auth, watchlist, alerts) without the boilerplate of a heavier state-management library.',
+        'All external integrations sit behind a services layer (market.service.ts, news.service.ts, ai.service.ts, notifications.ts, smsOtpAutofill.ts, nativeStorageBridge.ts) that screens consume through typed interfaces — swapping or mocking any data source requires no UI changes. Expo Router provides file-based, predictable navigation. Zustand manages shared app state (auth, watchlist, alerts) without Redux boilerplate. Three custom config plugins extend native capabilities: withBackgroundNewsCheck runs a periodic background job to check for new market news; withBackgroundVoiceNotifications reads alert notifications aloud; withNativeStorageBridge exposes a native key-value store to JS; withSmsOtpAutofill intercepts incoming OTP SMS for automatic form fill.',
       keyFeatures: [
-        'Live market price charts (React Native Chart Kit)',
-        'AI-assisted trade signal feed',
-        'Curated market news feed',
-        'Push notifications for price alerts (Expo Notifications)',
-        'OTP-based mobile authentication & onboarding',
-        'Watchlist and portfolio-style tracking',
+        'Live Indian market index data (NSE/BSE indices: price, change, % change, direction)',
+        'AI-assisted trade signal feed with Q&A history and usage limits',
+        'Sentiment-tagged financial news (Bullish / Bearish / Neutral scoring per article)',
+        'Push notifications via Firebase (Android FCM) and APNs (iOS) — direct device tokens, not Expo push service',
+        'Price alert notifications routed by type (market_news vs other)',
+        'OTP-based mobile authentication with SMS autofill (custom native plugin)',
+        'Background news check plugin (periodic native background task)',
+        'Background voice notifications plugin (reads alerts aloud)',
+        'Native storage bridge plugin (native key-value store accessible from JS)',
+        'Foreground notification handler suppressed when user is logged out',
+        'Deep-link scheme: trademania://',
+        'Dark/light mode via userInterfaceStyle: automatic',
+        'Tablet support on iOS',
       ],
       uxDecisions:
-        'Trading apps live or die on how fast a user gets from "open the app" to "see what matters right now," so the app opens straight into the market overview rather than a marketing splash, with charts and signals above the fold. Push notifications are used deliberately for price alerts specifically, rather than general engagement nudges, to keep the app feeling like a utility rather than a distraction.',
+        "The app opens directly to the market overview — no splash marketing screen — because a trader's primary need on launch is to see current prices immediately. Push notifications are used specifically for price alerts (not general engagement), keeping the app feeling like a utility. The AI assistant shows remaining usage and resets so users understand the constraint without hitting an unexpected wall. News items show relative time (\"3 hr ago\") and a sentiment badge so a trader can scan the feed for signal without reading each article.",
       frontendEngineering:
-        'Built with React Native and Expo, styled with NativeWind (Tailwind utility classes for React Native) for a consistent, quickly-iterable design system across screens, and written in TypeScript throughout for type-safe data models shared between the services layer and the UI.',
+        'Built with React Native 0.81 and Expo ~54, styled with NativeWind 4 (Tailwind utility classes on React Native) for a consistent, rapidly-iterable design system. TypeScript throughout, with service-layer interfaces that type the API response shapes defensively (multiple field-name variants checked, in case backend field names change). React Native Chart Kit handles market charts. Three custom Expo config plugins are written in plain JavaScript and extend the native iOS/Android build without ejecting from Expo.',
       resultsImpact:
-        'The result is a working, modular trading-app shell with a real services architecture rather than a single-screen prototype — charts, signals, news, and notifications all wired into shared state and navigation, ready to connect to production data providers.',
+        'The result is a modular, production-architected trading app: live market data, AI signals, news with sentiment, push alerts, and OTP auth all wired into shared state and navigation — with three custom native plugins extending capabilities that the managed Expo workflow alone cannot provide.',
       client: 'Independent Product',
-      date: '2026-04-10',
+      date: '2026-08-01',
       role: 'Mobile App Developer',
-      tools: ['React Native', 'Expo', 'TypeScript', 'NativeWind', 'Zustand', 'Expo Notifications'],
+      tools: ['React Native', 'Expo', 'TypeScript', 'NativeWind', 'Zustand', 'Firebase', 'Expo Notifications', 'Expo Router', 'Custom Config Plugins'],
       skillsDemonstrated: [
-        'React Native / Expo mobile app architecture',
-        'TypeScript application development',
-        'State management with Zustand',
-        'Push notification integration',
-        'Services-layer / API-abstraction design',
-        'Financial/data-heavy UI design (charts, feeds, alerts)',
+        'React Native / Expo cross-platform app architecture',
+        'Custom Expo config plugin authoring (native iOS/Android extensions)',
+        'Firebase push notification integration (direct device tokens, not Expo push service)',
+        'Services-layer / API-abstraction design with TypeScript interfaces',
+        'Zustand state management for real-time app state',
+        'SMS OTP autofill (native plugin)',
+        'Background task design (background news check, voice notifications)',
+        'Financial/data-heavy UI design (market indices, charts, sentiment feeds)',
       ],
       gallery: ['/project-images/trade-mania-cover.svg'],
       liveUrl: '',
@@ -364,9 +519,9 @@ const defaultContent = {
       targetUsers:
         'Existing and prospective members of the organization who want to register, see upcoming events, and participate in blood-donation or donation drives; and organizers who need a channel to publish events and drives to the full membership.',
       challenge:
-        'The challenge was building something that felt warm and community-appropriate rather than corporate, while still handling the practical mechanics — OTP login, a real registration form, a multi-section dashboard — cleanly enough to feel like a genuine app rather than a rushed community project.',
+        'Building something that felt warm and community-appropriate rather than corporate, while handling the practical mechanics — OTP login, membership registration, multi-section dashboard — cleanly enough to feel like a genuine app and not a rushed community project.',
       solutionApproach:
-        'I designed an onboarding sequence — animated splash, swipeable intro screens, then OTP-based mobile login — that eases new members in before asking them to fill out a full registration form. From there, a bottom-tab dashboard (Home, Blood, Events, Donations, Profile) keeps every core activity one tap away, built from a shared set of reusable form and card components so new sections can be added without redesigning the app.',
+        'I designed an onboarding sequence — animated splash, swipeable intro screens, then OTP-based mobile login — that eases new members in before asking them to complete a full registration form. A bottom-tab dashboard (Home, Blood, Events, Donations, Profile) puts every core activity one tap away, built from shared reusable form and card components so new sections can be added without redesigning the app.',
       keyFeatures: [
         'Animated splash screen & swipeable onboarding',
         'OTP-based mobile authentication',
@@ -377,11 +532,11 @@ const defaultContent = {
         'Bottom-tab dashboard: Home, Blood, Events, Donations, Profile',
       ],
       uxDecisions:
-        "The visual theme leans warm — tones reflecting the community's identity — rather than a generic tech-app palette, and the registration form is intentionally a single, scrollable flow instead of a multi-step wizard; for a volunteer-run organization's membership base, minimizing screens to get through mattered more than enforcing strict step validation.",
+        "The visual theme leans warm — tones reflecting the community's identity — rather than a generic tech-app palette. The registration form is a single scrollable flow instead of a multi-step wizard; for a volunteer-run organization's membership base, minimizing screens mattered more than enforcing strict step validation.",
       frontendEngineering:
-        "Built with React Native, Expo, and TypeScript, using React Navigation for the tab and stack navigation structure, with a component library of reusable forms and cards designed so the organization's future feature requests can reuse existing pieces rather than one-off screens.",
+        "Built with React Native, Expo, and TypeScript, using React Navigation for tab and stack navigation, with a component library of reusable forms and cards designed so future feature requests reuse existing pieces rather than one-off screens.",
       resultsImpact:
-        'The app gives the organization a single, structured channel for membership and drive coordination in place of ad hoc messaging — a concrete piece of infrastructure for a volunteer organization, delivered as a real, installable mobile app rather than a mockup.',
+        'The app gives the organization a single, structured channel for membership and drive coordination — a concrete piece of infrastructure for a volunteer organization, delivered as a real installable mobile app.',
       client: 'Mahaveer Nav Yuvak Mandal',
       date: '2026-01-20',
       role: 'Mobile App Developer',
@@ -398,6 +553,9 @@ const defaultContent = {
       repoUrl: '',
       featured: false,
     },
+    // ─────────────────────────────────────────────────────────
+    // UX/UI
+    // ─────────────────────────────────────────────────────────
     {
       id: 'proj-socialhub',
       slug: 'socialhub-analytics-dashboard',
@@ -405,47 +563,105 @@ const defaultContent = {
       categoryId: 'cat-ux-ui',
       coverImage: '/project-images/socialhub-cover.svg',
       shortDescription:
-        'A social media analytics and scheduling dashboard, taken from Figma design to a fully coded React application.',
+        'A social media analytics and scheduling dashboard — eight full pages (Overview, Analytics, Audience, Posts, Calendar, Messages, Reports, Settings) taken from Figma design to a fully coded React + TypeScript application.',
       briefing:
-        'SocialHub is a social media marketing analytics dashboard, taken from an existing Figma design system all the way through to a fully coded, componentized React + TypeScript application.',
+        'SocialHub is a social media marketing analytics dashboard taken from an existing Figma design system all the way through to a fully coded, componentized React + TypeScript application. It covers eight page routes with shared chart and card components, a platform-by-platform breakdown, a content calendar, an activity feed, audience analytics, and a reports page.',
       problemContext:
         'Social media teams typically check performance across several separate native platform dashboards, making it hard to see cross-platform trends, plan a content calendar in one place, or hand a single clean report to stakeholders.',
       targetUsers:
         'Social media managers and marketing teams who need a single dashboard to review engagement and growth, plan scheduled content, understand their audience, and export reports for stakeholders.',
       challenge:
-        'The challenge here was specifically design-to-code fidelity: taking a detailed, already-designed Figma system — with its own spacing, type scale, chart styles, and calendar interactions — and reproducing it faithfully as a real, responsive, componentized codebase rather than an approximation.',
+        'The challenge here was specifically design-to-code fidelity: taking a detailed, already-designed Figma system — with its own spacing, type scale, chart styles, and calendar interactions — and reproducing it faithfully as a real, responsive, componentized codebase, not an approximation.',
       solutionApproach:
-        'I translated the Figma design tokens (color, spacing, typography) directly into a Tailwind CSS configuration so the coded app matches the design system rather than drifting from it, then built out each page as its own route — Overview, Analytics, Audience, Posts, Calendar, Messages, Reports, Settings — with shared chart and card components reused across pages for visual and behavioral consistency.',
+        'I translated the Figma design tokens (color, spacing, typography) directly into a Tailwind CSS configuration so the coded app matches the design system rather than drifting from it, then built out each page as its own route with shared chart and card components reused across pages for visual and behavioral consistency.',
       keyFeatures: [
         'Engagement & growth analytics charts (Recharts)',
         'Platform-by-platform performance breakdowns',
         'Content calendar for scheduled posts',
         'Activity feed',
         'Audience insights',
-        'Exportable reports',
-        'Full page-level routing: Overview, Analytics, Audience, Posts, Calendar, Messages, Reports, Settings',
+        'Messages inbox',
+        'Exportable reports page',
+        'Eight full page routes: Overview, Analytics, Audience, Posts, Calendar, Messages, Reports, Settings',
       ],
       uxDecisions:
-        'Every chart and card follows the same visual language established in the source Figma file, so switching between Analytics, Audience, and Reports feels like one coherent product rather than a set of separately-built screens. Component boundaries stay close to the design system\'s own components (cards, chart containers, list items) so future design updates map cleanly onto specific code components instead of requiring a rewrite.',
+        "Every chart and card follows the same visual language from the source Figma file, so switching between Analytics, Audience, and Reports feels like one coherent product. Component boundaries mirror the design system's own components so future design updates map onto specific code files instead of requiring a rewrite.",
       frontendEngineering:
-        'Built with React, TypeScript, and Vite for a fast dev/build loop, Tailwind CSS for styling matched to the Figma tokens, and Recharts for the data visualizations — all organized into clean, reusable components so each dashboard page composes from the same underlying building blocks.',
+        'Built with React, TypeScript, and Vite for a fast dev/build loop, Tailwind CSS for styling matched to Figma tokens, and Recharts for data visualizations — organized into clean, reusable components so each dashboard page composes from the same underlying building blocks.',
       resultsImpact:
-        'The concrete deliverable is a fully working, responsive implementation of a previously design-only Figma system — proof of taking a product from visual design through to a real, running codebase without losing design fidelity along the way.',
+        'The concrete deliverable is a fully working, responsive implementation of a previously design-only Figma system — proof of taking a product from visual design through to a real, running codebase without losing design fidelity.',
       client: 'Independent Product',
       date: '2026-02-05',
       role: 'UI Developer (Design-to-Code)',
       tools: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Recharts'],
       skillsDemonstrated: [
-        'Design-to-code translation (Figma → React/Tailwind)',
+        'Design-to-code translation (Figma → React / Tailwind)',
         'React + TypeScript application architecture',
         'Design system / component library implementation',
         'Data visualization (Recharts)',
-        'Dashboard/analytics UI design',
+        'Dashboard / analytics UI design',
       ],
       gallery: ['/project-images/socialhub-cover.svg'],
       liveUrl: '',
       repoUrl: '',
       featured: true,
+    },
+    {
+      id: 'proj-bizmanager',
+      slug: 'bizmanager-dashboard',
+      title: 'BizManager — Business Management Dashboard',
+      categoryId: 'cat-ux-ui',
+      coverImage: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop',
+      shortDescription:
+        'A full-featured React + TypeScript business management dashboard with animated sidebar navigation, a project tracker, team management with member detail pages, analytics, notifications, and settings — built with shadcn/ui, MUI, Radix UI, and Framer Motion.',
+      briefing:
+        'BizManager is a business management dashboard application built with React, TypeScript, and a rich component stack (shadcn/ui, MUI, Radix UI primitives) covering nine page routes: Dashboard, Analytics, Projects, Project Detail, Team, Team Member Detail, Notifications, and Settings. It features an animated collapsible sidebar, auth-gated routing, and polished micro-interactions via Framer Motion.',
+      problemContext:
+        'Internal business tools — project trackers, team directories, analytics dashboards — are often built as separate one-off tools or bare spreadsheets. A unified dashboard that puts projects, team, analytics, and notifications behind a single authenticated, navigable interface reduces context-switching and gives managers a consistent view of what\'s happening.',
+      targetUsers:
+        'Business managers and team leads who need a single interface to track active projects, review team availability, monitor analytics trends, and manage notifications — all in a unified, professionally designed application.',
+      challenge:
+        'The challenge was composing a coherent, polished UI from several component libraries (shadcn/ui, MUI, Radix UI) without visual inconsistency between them, while implementing smooth animated sidebar transitions, protected routing, and per-entity detail pages (Project Detail, Team Member Detail) that feel like a real product rather than a demo.',
+      solutionApproach:
+        'I structured the app with a RequireAuth wrapper guarding all dashboard routes and a DashboardLayout providing the collapsible sidebar, top nav, and user menu. Nine page routes compose from shared shadcn/ui and Radix UI components with Tailwind CSS styling. Framer Motion AnimatePresence handles the sidebar enter/exit animation. MUI icons supplement Lucide React for a rich icon set. Auth state is managed via an AuthContext with local-state simulation.',
+      keyFeatures: [
+        'Animated collapsible sidebar with spring physics (Framer Motion AnimatePresence)',
+        'Auth-gated routing: RequireAuth wraps all dashboard pages, redirects to /login if unauthenticated',
+        'Nine page routes: Dashboard, Analytics, Projects, Project Detail, Team, Team Member Detail, Notifications, Settings',
+        'Project tracker with per-project detail page (/projects/:id)',
+        'Team management with per-member detail page (/team/:id)',
+        'Analytics page with data visualizations',
+        'Notifications center',
+        'Settings page',
+        'User dropdown menu (profile, logout) in the top nav',
+        'Active route highlighting in the sidebar',
+        'shadcn/ui + Radix UI + MUI + Lucide React component stack',
+        'Tailwind CSS v4 with shadcn theme tokens',
+      ],
+      uxDecisions:
+        "The sidebar uses spring-physics animation (damping: 25, stiffness: 200) for a natural collapse feel rather than a linear slide. The user avatar/name/role are surfaced in both the sidebar footer and the top-nav dropdown, giving users persistent identity context. Active nav items use a filled background highlight rather than just a color change, making the current location unambiguous at a glance.",
+      frontendEngineering:
+        'Built with React + TypeScript and Vite. The component stack layers shadcn/ui primitives (built on Radix UI) with MUI icons and Lucide React, unified by Tailwind CSS. Framer Motion handles all animation. The router is React Router v7 with nested layouts — DashboardLayout wraps all authenticated routes as children, so the sidebar and topbar render once and page content slots in via Outlet.',
+      resultsImpact:
+        'The deliverable is a production-quality dashboard application with real navigation, auth, animated UI, and multiple feature pages — demonstrating the ability to compose a coherent product from a complex component stack without visual inconsistency.',
+      client: 'Independent Product',
+      date: '2026-08-12',
+      role: 'UI Developer',
+      tools: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'shadcn/ui', 'Radix UI', 'MUI', 'Framer Motion', 'React Router'],
+      skillsDemonstrated: [
+        'React + TypeScript SPA architecture with nested layouts',
+        'Animated UI with Framer Motion (AnimatePresence, spring physics)',
+        'Multi-library component stack composition (shadcn/ui + Radix UI + MUI)',
+        'Auth-gated routing with RequireAuth and React Router',
+        'Dashboard / analytics UI design',
+        'Design system consistency across a rich component stack',
+      ],
+      gallery: [
+        'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop',
+      ],
+      liveUrl: '',
+      repoUrl: '',
+      featured: false,
     },
   ],
 }

@@ -1,5 +1,4 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
 import { useContentStore } from '../context/ContentContext.jsx'
 
 const socialKeys = ['github', 'linkedin', 'twitter', 'instagram', 'behance']
@@ -53,10 +52,7 @@ export default function Footer() {
 
       <div className="border-t border-paper/10">
         <div className="container-page flex flex-col items-center justify-between gap-2 py-5 text-xs text-paper/50 md:flex-row">
-          <p>© {year} {site.title}. All rights reserved.</p>
-          <Link to="/admin" className="hover:text-paper/80">
-            Admin
-          </Link>
+          <p>© {year} Rahul Mathur. All rights reserved.</p>
         </div>
       </div>
     </footer>
