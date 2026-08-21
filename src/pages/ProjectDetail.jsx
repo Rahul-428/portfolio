@@ -2,6 +2,7 @@ import React from 'react'
 import { Link, useParams, Navigate } from 'react-router-dom'
 import { useContentStore } from '../context/ContentContext.jsx'
 import CaseStudySection from '../components/CaseStudySection.jsx'
+import ProjectGallery from '../components/ProjectGallery.jsx'
 import usePageMeta from '../hooks/usePageMeta.js'
 
 export default function ProjectDetail() {
@@ -199,12 +200,11 @@ export default function ProjectDetail() {
         <div className="border-t border-ink/10 bg-white">
           <div className="container-page py-16 md:py-24">
             <p className="eyebrow text-brass">Gallery</p>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
-              {project.gallery.map((img, i) => (
-                <div key={i} className="overflow-hidden rounded-xl">
-                  <img src={img} alt={`${project.title} screenshot ${i + 1}`} className="w-full object-cover" />
-                </div>
-              ))}
+            <h2 className="mt-2 font-display text-2xl font-semibold text-ink">
+              Screenshots
+            </h2>
+            <div className="mt-6">
+              <ProjectGallery images={project.gallery} projectTitle={project.title} />
             </div>
           </div>
         </div>
