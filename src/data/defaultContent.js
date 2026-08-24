@@ -6,7 +6,7 @@ const defaultContent = {
   // Bump this whenever defaultContent.js's projects/categories/etc change in
   // a way that should override what's already cached in a visitor's browser
   // (see src/utils/storage.js and ContentContext.jsx for how this is used).
-  seedVersion: 10,
+  seedVersion: 13,
 
   site: {
     title: 'Rahul Mathur',
@@ -107,7 +107,7 @@ const defaultContent = {
       slug: 'fire-asset-compliance-suite',
       title: 'Fire Asset — Fire Safety Compliance Suite',
       categoryId: 'cat-web-software',
-      coverImage: '/project-images/fire-asset-cover.svg',
+      coverImage: '/project-images/fire-asset/screenshot-1.png',
       shortDescription:
         'A full-stack fire-safety compliance platform: QR-code asset registry, offline-capable mobile scanner app, and a real-time web admin dashboard — replacing paper inspection logs with a single auditable system.',
       briefing:
@@ -153,7 +153,15 @@ const defaultContent = {
         'PDF and Excel report generation',
         'API documentation with Swagger/OpenAPI',
       ],
-      gallery: ['/project-images/fire-asset-cover.svg'],
+      gallery: [
+        '/project-images/fire-asset/screenshot-1.png',
+        '/project-images/fire-asset/screenshot-2.png',
+        '/project-images/fire-asset/screenshot-3.png',
+        '/project-images/fire-asset/screenshot-4.png',
+        '/project-images/fire-asset/screenshot-5.png',
+        '/project-images/fire-asset/screenshot-6.png',
+        '/project-images/fire-asset/screenshot-7.png',
+      ],
       liveUrl: 'https://apps.lnjbhilwara.com/fire-asset/web-admin/login',
       repoUrl: '',
       featured: true,
@@ -302,7 +310,7 @@ const defaultContent = {
       slug: 'visitor-gate-management-system',
       title: 'Visitor — Multi-Branch Gate Management System',
       categoryId: 'cat-web-software',
-      coverImage: '/project-images/visitor-cover.svg',
+      coverImage: '/project-images/visitor/screenshot-1.png',
       shortDescription:
         'A visitor check-in/check-out system with photo capture and automated host email notifications, deployed across several facility locations.',
       briefing:
@@ -340,8 +348,19 @@ const defaultContent = {
         'Master-data-driven form design',
         'Front-desk / operational UX for non-technical daily users',
       ],
-      gallery: ['/project-images/visitor-cover.svg'],
-      liveUrl: '',
+      gallery: [
+        '/project-images/visitor/screenshot-1.png',
+        '/project-images/visitor/screenshot-2.png',
+        '/project-images/visitor/screenshot-3.png',
+        '/project-images/visitor/screenshot-4.png',
+        '/project-images/visitor/screenshot-5.png',
+        '/project-images/visitor/screenshot-6.png',
+        '/project-images/visitor/screenshot-7.png',
+        '/project-images/visitor/screenshot-8.png',
+        '/project-images/visitor/screenshot-9.png',
+        '/project-images/visitor/screenshot-10.png',
+      ],
+      liveUrl: 'https://apps.lnjbhilwara.com/api/admin/login.php',
       repoUrl: '',
       featured: false,
     },
@@ -350,7 +369,7 @@ const defaultContent = {
       slug: 'labor-management-system',
       title: 'Labor Management System — Attendance, Loss & Forecast Engine',
       categoryId: 'cat-web-software',
-      coverImage: '/project-images/labor-management-cover.svg',
+      coverImage: '/project-images/labor-management/screenshot-1.png',
       shortDescription:
         'A full-stack Node.js/PostgreSQL + React system for multi-unit labor attendance tracking, automated financial-loss calculation, and a rule-based absenteeism forecast engine driven by origin-risk calendars (festivals, crops, elections, weather).',
       briefing:
@@ -399,7 +418,20 @@ const defaultContent = {
         'API documentation with Swagger/OpenAPI',
         'Windows Server + Apache reverse proxy deployment (PM2)',
       ],
-      gallery: ['/project-images/labor-management-cover.svg'],
+      gallery: [
+        '/project-images/labor-management/screenshot-1.png',
+        '/project-images/labor-management/screenshot-2.png',
+        '/project-images/labor-management/screenshot-3.png',
+        '/project-images/labor-management/screenshot-4.png',
+        '/project-images/labor-management/screenshot-5.png',
+        '/project-images/labor-management/screenshot-6.png',
+        '/project-images/labor-management/screenshot-7.png',
+        '/project-images/labor-management/screenshot-8.png',
+        '/project-images/labor-management/screenshot-9.png',
+        '/project-images/labor-management/screenshot-10.png',
+        '/project-images/labor-management/screenshot-11.png',
+        '/project-images/labor-management/screenshot-12.png',
+      ],
       liveUrl: '',
       repoUrl: '',
       featured: false,
@@ -551,7 +583,7 @@ const defaultContent = {
       slug: 'mahaveer-nav-yuvak-mandal',
       title: 'Mahaveer Nav Yuvak Mandal — Community App',
       categoryId: 'cat-mobile-app',
-      coverImage: '/project-images/nav-yuvak-mandal-cover.svg',
+      coverImage: '/project-images/nav-yuvak-mandal/screenshot-1.jpg',
       shortDescription:
         'A community and social-welfare app for an NGO, covering membership, blood donation drives, events, and donations.',
       briefing:
@@ -590,7 +622,18 @@ const defaultContent = {
         'React Navigation (tab & stack navigators)',
         'Designing for non-technical, volunteer-run organizations',
       ],
-      gallery: ['/project-images/nav-yuvak-mandal-cover.svg'],
+      gallery: [
+        '/project-images/nav-yuvak-mandal/screenshot-1.jpg',
+        '/project-images/nav-yuvak-mandal/screenshot-2.jpg',
+        '/project-images/nav-yuvak-mandal/screenshot-3.jpg',
+        '/project-images/nav-yuvak-mandal/screenshot-4.jpg',
+        '/project-images/nav-yuvak-mandal/screenshot-5.jpg',
+        '/project-images/nav-yuvak-mandal/screenshot-6.jpg',
+        '/project-images/nav-yuvak-mandal/screenshot-7.jpg',
+        '/project-images/nav-yuvak-mandal/screenshot-8.jpg',
+        '/project-images/nav-yuvak-mandal/screenshot-9.jpg',
+        '/project-images/nav-yuvak-mandal/screenshot-10.jpg',
+      ],
       liveUrl: '',
       repoUrl: '',
       featured: false,
