@@ -1,7 +1,7 @@
 import React from 'react'
 import { useContentStore } from '../context/ContentContext.jsx'
 
-const socialKeys = ['github', 'linkedin', 'twitter', 'instagram', 'behance']
+const socialKeys = ['github', 'linkedin', 'behance']
 
 export default function Footer() {
   const { content } = useContentStore()

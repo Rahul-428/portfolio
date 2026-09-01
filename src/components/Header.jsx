@@ -5,6 +5,7 @@ import { useContentStore } from '../context/ContentContext.jsx'
 const navLinks = [
   { to: '/', label: 'Home', end: true },
   { to: '/projects', label: 'Projects', end: false },
+  { to: '/resume', label: 'Resume', end: false },
 ]
 
 export default function Header() {

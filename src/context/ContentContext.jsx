@@ -120,6 +120,10 @@ export function ContentProvider({ children }) {
     }))
   }, [])
 
+  const updateResume = useCallback((patch) => {
+    setContent((prev) => ({ ...prev, resume: { ...(prev.resume || {}), ...patch } }))
+  }, [])
+
   // --- Whole-site utilities ---
   const resetToDefault = useCallback(() => {
     clearContent()
@@ -137,6 +141,7 @@ export function ContentProvider({ children }) {
     content,
     updateSite,
     updateHome,
+    updateResume,
     addCategory,
     updateCategory,
     deleteCategory,

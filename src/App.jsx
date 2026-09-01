@@ -6,6 +6,7 @@ import Home from './pages/Home.jsx'
 import ProjectsCategories from './pages/ProjectsCategories.jsx'
 import CategoryDetail from './pages/CategoryDetail.jsx'
 import ProjectDetail from './pages/ProjectDetail.jsx'
+import Resume from './pages/Resume.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 import ProtectedRoute from './components/ProtectedRoute.jsx'
@@ -13,6 +14,7 @@ import AdminLogin from './admin/AdminLogin.jsx'
 import AdminLayout from './admin/AdminLayout.jsx'
 import AdminDashboard from './admin/AdminDashboard.jsx'
 import AdminHome from './admin/AdminHome.jsx'
+import AdminResume from './admin/AdminResume.jsx'
 import AdminCategories from './admin/AdminCategories.jsx'
 import AdminProjects from './admin/AdminProjects.jsx'
 import AdminSettings from './admin/AdminSettings.jsx'
@@ -52,6 +54,16 @@ export default function App() {
             <ProtectedRoute>
               <AdminLayout>
                 <AdminHome />
+              </AdminLayout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/resume"
+          element={
+            <ProtectedRoute>
+              <AdminLayout>
+                <AdminResume />
               </AdminLayout>
             </ProtectedRoute>
           }
@@ -98,6 +110,7 @@ export default function App() {
         <Route path="/projects" element={<ProjectsCategories />} />
         <Route path="/projects/:categorySlug" element={<CategoryDetail />} />
         <Route path="/projects/:categorySlug/:projectSlug" element={<ProjectDetail />} />
+        <Route path="/resume" element={<Resume />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </PublicLayout>

@@ -43,3 +43,17 @@ body {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ── Print / PDF styles for Resume page ─────────────────────── */
+@media print {
+  header, footer, nav { display: none !important; }
+  body { background: #fff !important; color: #000 !important; font-size: 11pt; }
+  .container-page { max-width: 100% !important; padding: 0 !important; }
+  .print\:hidden { display: none !important; }
+  a { color: inherit !important; text-decoration: none !important; }
+  section { break-inside: avoid; }
+  .rounded-2xl, .rounded-xl, .rounded-lg { border-radius: 0 !important; }
+  .bg-ink { background: #000 !important; }
+  .text-paper { color: #fff !important; }
+  .border-ink\/10 { border-color: #e5e5e5 !important; }
+}

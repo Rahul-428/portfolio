@@ -6,7 +6,7 @@ const defaultContent = {
   // Bump this whenever defaultContent.js's projects/categories/etc change in
   // a way that should override what's already cached in a visitor's browser
   // (see src/utils/storage.js and ContentContext.jsx for how this is used).
-  seedVersion: 13,
+  seedVersion: 14,
 
   site: {
     title: 'Rahul Mathur',
@@ -17,11 +17,9 @@ const defaultContent = {
     location: 'Bhilwara, Rajasthan',
     resumeUrl: '',
     social: {
-      github: 'https://github.com',
-      linkedin: 'https://linkedin.com',
-      twitter: 'https://twitter.com',
-      instagram: 'https://instagram.com',
-      behance: 'https://behance.net',
+      github: 'https://github.com/Rahul-428',
+      linkedin: 'https://www.linkedin.com/in/rahul-mathur-a38349217',
+      behance: 'https://www.behance.net/rahulmathur17/',
     },
     footerNote: 'Designed & built from scratch. Available for freelance work.',
   },
@@ -35,7 +33,7 @@ const defaultContent = {
       'https://images.unsplash.com/photo-1522199755839-a2bacb67c546?q=80&w=1600&auto=format&fit=crop',
     aboutHeading: 'About',
     aboutText:
-      'I design and build production-grade software end to end — from database schema and backend API to the UI that non-technical users actually enjoy using. My work spans internal enterprise tools, mobile apps, and analytics dashboards, all with a focus on reliability, clean architecture, and usability.',
+      'Full-Stack Developer with 4+ years of experience building web and mobile applications across React, React Native, TypeScript, JavaScript, Node.js, Express, PHP, PostgreSQL, and MySQL. Experienced in taking products from requirements and UI design through frontend development, backend/API development, database design, authentication, authorization, third-party integrations, testing, deployment, and production support. Built enterprise HR, workforce, fire-safety asset management, real-estate, trading, employee engagement, and community applications. Hands-on experience with Google Play Store publishing, cPanel/hPanel/FTP deployment, payment gateway integration, REST APIs, OTP, email, push notifications, role-based access control, audit logging, and reporting.',
     stats: [
       { label: 'Projects shipped', value: '25+' },
       { label: 'Technologies used', value: '20+' },
@@ -633,6 +631,125 @@ const defaultContent = {
         '/project-images/nav-yuvak-mandal/screenshot-8.jpg',
         '/project-images/nav-yuvak-mandal/screenshot-9.jpg',
         '/project-images/nav-yuvak-mandal/screenshot-10.jpg',
+      ],
+      liveUrl: '',
+      repoUrl: '',
+      featured: false,
+    },
+    {
+      id: 'proj-fire-asset-mobile',
+      slug: 'fire-asset-mobile-scanner',
+      title: 'Fire Asset — Mobile Scanner App',
+      categoryId: 'cat-mobile-app',
+      coverImage: '/project-images/fire-asset-mobile/screenshot-1.jpg',
+      shortDescription:
+        'The React Native / Expo field-technician app for the Fire Asset compliance platform — QR scanning, offline-first inspection capture, service logging, and automatic sync when connectivity returns.',
+      briefing:
+        'The Fire Asset Mobile Scanner is the field-facing component of the Fire Asset enterprise compliance platform. Built with React Native and Expo, it gives inspection technicians a fast, offline-capable workflow: scan an asset QR code, view its last inspection status, log a new inspection or service event, attach photos, and queue records for sync — all without needing live connectivity in basements, stairwells, or service areas.',
+      problemContext:
+        'Fire-safety inspections happen in areas with poor or no connectivity. Technicians need an app that works fully offline, captures structured inspection data quickly (not a long form), and syncs reliably when they return to coverage — without creating duplicates.',
+      targetUsers:
+        'Field inspection technicians who physically check fire extinguishers, hydrants, and safety equipment across buildings and units; and facility managers who monitor sync status and inspection progress from the web admin.',
+      challenge:
+        'Designing an offline-first data layer that queues inspection records reliably, retries sync automatically on reconnect, and never creates duplicate records — while keeping the field UI minimal enough to work fast under time pressure.',
+      solutionApproach:
+        'The app uses Expo camera APIs for QR reading and a local-first data layer that queues inspection and service records while offline. Each queued action retries sync in the background automatically on reconnect. The inspection flow is a short status form (not a long checklist) triggered immediately on QR scan — most routine inspections complete in seconds.',
+      keyFeatures: [
+        'QR code scanning via Expo Camera — instant asset lookup on scan',
+        'Offline-first data capture — all inspections and service logs queue locally',
+        'Automatic background sync on reconnect — no manual action required',
+        'Short inspection form: status, notes, photo attachment',
+        'Service event logging with date, type, and technician notes',
+        'Pending sync indicator — always shows what hasn\'t reached the server',
+        'Push notifications for upcoming inspection due dates',
+        'JWT authentication with access/refresh token management',
+        'Asset detail view: location, last inspection, full service history',
+      ],
+      uxDecisions:
+        "Scanning a QR code immediately surfaces that asset's last inspection status and drops the technician into a short status form — not a long checklist. Offline-queued actions are visually flagged as 'pending sync' so field staff always know what hasn't reached the server.",
+      frontendEngineering:
+        'Built with React Native 0.81 and Expo ~54. Uses Expo Camera for QR reading, a local-first data queue for offline capture, and background retry logic for sync. TypeScript throughout with service-layer interfaces that type API responses defensively.',
+      resultsImpact:
+        'Replaces paper inspection logs with a structured, offline-capable digital record — one that syncs to the central system automatically, giving facility managers a real-time, auditable inspection history.',
+      client: 'Rswm Ltd.',
+      date: '2026-05-01',
+      role: 'Mobile App Developer',
+      tools: ['React Native', 'Expo', 'TypeScript', 'Expo Camera', 'JWT', 'QR Code', 'Offline Sync'],
+      skillsDemonstrated: [
+        'React Native / Expo mobile app development',
+        'Offline-first data layer and queue-and-retry sync',
+        'QR code scanning via Expo Camera APIs',
+        'JWT authentication with refresh token management',
+        'Push notification integration',
+        'Mobile-first UX for field inspection workflows',
+      ],
+      gallery: [
+        '/project-images/fire-asset-mobile/screenshot-1.jpg',
+        '/project-images/fire-asset-mobile/screenshot-2.jpg',
+        '/project-images/fire-asset-mobile/screenshot-3.jpg',
+        '/project-images/fire-asset-mobile/screenshot-4.jpg',
+        '/project-images/fire-asset-mobile/screenshot-5.jpg',
+        '/project-images/fire-asset-mobile/screenshot-6.jpg',
+      ],
+      liveUrl: '',
+      repoUrl: '',
+      featured: false,
+    },
+    {
+      id: 'proj-visitor-mobile',
+      slug: 'visitor-mobile-app',
+      title: 'Visitor — Mobile Gate Management App',
+      categoryId: 'cat-mobile-app',
+      coverImage: '/project-images/visitor-mobile/screenshot-1.jpg',
+      shortDescription:
+        'The React Native / Expo mobile companion to the Visitor gate-management system — front-desk check-in/check-out, photo capture, appointment management, and real-time host notifications from a phone.',
+      briefing:
+        'The Visitor Mobile App is the field-facing companion to the Visitor multi-branch gate-management platform. Built with React Native and Expo, it gives front-desk and security staff a phone-based interface for checking visitors in and out, capturing photos, managing appointments, and triggering instant host-employee notifications — all without needing a desktop.',
+      problemContext:
+        "Front-desk staff at plant gates and reception desks often work from a phone or tablet, not a fixed desktop. A mobile-first check-in interface that matches the web portal's workflow — photo capture, structured dropdowns, host lookup — removes the need for a PC at every gate.",
+      targetUsers:
+        'Front-desk and security staff who check visitors in and out at plant gates; host employees who receive instant arrival notifications; and facility managers who review visitor logs.',
+      challenge:
+        'Replicating the structured web check-in flow (dropdowns for host, department, purpose; photo capture; host notification) in a fast, phone-native interface without losing the data quality that makes the log searchable.',
+      solutionApproach:
+        'The mobile app mirrors the web portal structure — master-data-driven dropdowns for host, department, and visitor type rather than free text — but uses native camera APIs for photo capture and push notifications for instant host alerts. Appointments are manageable directly from the app.',
+      keyFeatures: [
+        'Visitor check-in and check-out with timestamped entry and exit logs',
+        'Photo capture at check-in using device camera',
+        'Appointment management — add, view, and action appointments',
+        'Master-data-driven dropdowns: host, department, visitor type',
+        'Instant host-employee push notification on visitor arrival',
+        'Inside visitor and outside visitor report views',
+        'Date-wise visitor search and filtering',
+        'Multi-location / multi-branch support',
+      ],
+      uxDecisions:
+        'Dropdowns and lookups replace free-text fields wherever possible to keep the resulting data clean and searchable, even at speed. Photo capture is a first-class step in the check-in flow, not an optional afterthought.',
+      frontendEngineering:
+        'Built with React Native and Expo, using native camera APIs for photo capture, push notifications for host alerts, and React Navigation for tab and stack navigation across dashboard, visitor management, appointments, master data, and reports sections.',
+      resultsImpact:
+        'Extends the Visitor gate-management platform to any device, giving front-desk staff a fully capable mobile interface that maintains the same data quality and host-notification speed as the web portal.',
+      client: 'Rswm Ltd.',
+      date: '2025-11-20',
+      role: 'Mobile App Developer',
+      tools: ['React Native', 'Expo', 'TypeScript', 'React Navigation', 'Push Notifications', 'Expo Camera'],
+      skillsDemonstrated: [
+        'React Native / Expo app development for operational/enterprise use cases',
+        'Native camera integration for photo capture',
+        'Push notification delivery for real-time alerts',
+        'Master-data-driven mobile form design',
+        'React Navigation (tab and stack navigators)',
+        'Multi-branch / multi-location mobile application design',
+      ],
+      gallery: [
+        '/project-images/visitor-mobile/screenshot-1.jpg',
+        '/project-images/visitor-mobile/screenshot-2.jpg',
+        '/project-images/visitor-mobile/screenshot-3.jpg',
+        '/project-images/visitor-mobile/screenshot-4.jpg',
+        '/project-images/visitor-mobile/screenshot-5.jpg',
+        '/project-images/visitor-mobile/screenshot-6.jpg',
+        '/project-images/visitor-mobile/screenshot-7.jpg',
+        '/project-images/visitor-mobile/screenshot-8.jpg',
       ],
       liveUrl: '',
       repoUrl: '',

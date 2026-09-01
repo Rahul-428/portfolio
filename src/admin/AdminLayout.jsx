@@ -5,6 +5,7 @@ import { setAdminLoggedIn } from '../utils/storage.js'
 const links = [
   { to: '/admin/dashboard', label: 'Dashboard' },
   { to: '/admin/home', label: 'Home Page' },
+  { to: '/admin/resume', label: 'Resume' },
   { to: '/admin/categories', label: 'Categories' },
   { to: '/admin/projects', label: 'Projects' },
   { to: '/admin/settings', label: 'Settings' },
