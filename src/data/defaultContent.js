@@ -6,7 +6,7 @@ const defaultContent = {
   // Bump this whenever defaultContent.js's projects/categories/etc change in
   // a way that should override what's already cached in a visitor's browser
   // (see src/utils/storage.js and ContentContext.jsx for how this is used).
-  seedVersion: 14,
+  seedVersion: 15,
 
   site: {
     title: 'Rahul Mathur',
@@ -877,6 +877,563 @@ const defaultContent = {
         '/project-images/bizmanager/screenshot-7.png',
       ],
       liveUrl: 'https://biz-manager-psi.vercel.app/settings',
+      repoUrl: '',
+      featured: false,
+    },
+    // ─────────────────────────────────────────────────────────
+    // WEB DESIGN — Client websites
+    // ─────────────────────────────────────────────────────────
+    {
+      id: 'proj-jaykar-samaj',
+      slug: 'jaykar-samaj-website',
+      title: 'Jaykar Samaj — Community Organisation Website',
+      categoryId: 'cat-web-design',
+      coverImage: '/project-images/jaykar-samaj/screenshot-1.png',
+      shortDescription:
+        'Bilingual website for Akhil Rajasthan Jaikar Samaj Vikas Sanstha — a Rajasthan-based social welfare organisation — with photo/video gallery, committee listings, seva karya section, and downloadable resources.',
+      briefing:
+        'A full informational website for Akhil Rajasthan Jaikar Samaj Vikas Sanstha, a community welfare organisation founded in Bhilwara, Rajasthan. The site presents the organisation\'s history, leadership committees, social welfare activities, photo gallery, video gallery, and contact details in a bilingual Hindi/English layout matching the organisation\'s identity.',
+      problemContext:
+        'The organisation needed a public-facing digital presence to share its history, committee structure, social welfare work, and gallery with members and the public across Rajasthan — a community that communicates primarily in Hindi.',
+      targetUsers:
+        'Community members, prospective members, and the general public across Rajasthan seeking information about the organisation\'s activities, leadership, and social welfare initiatives.',
+      challenge:
+        'Delivering a bilingual (Hindi/English) layout with multiple content-heavy sections — large photo and video galleries, nested committee listings, downloadable resources — while keeping navigation simple for a non-technical audience.',
+      solutionApproach:
+        'Designed a structured multi-page website with clear Hindi navigation labels and full Hindi-script body content, a responsive image gallery, embedded video gallery, and an admin panel for the organisation to self-manage content including gallery uploads, news, and committee member listings.',
+      keyFeatures: [
+        'Bilingual Hindi/English layout with full Hindi-script content',
+        'Large photo gallery (90+ images) with lightbox viewer',
+        'Embedded video gallery (YouTube integration)',
+        'Committee and leadership pages: state, district, youth branch levels',
+        'Seva karya (social work) listing page',
+        'Downloadable resources section',
+        'Contact page with map embed',
+        'Admin panel for content management',
+      ],
+      uxDecisions:
+        'Navigation labels are in Hindi to match the primary audience. The gallery is the highest-traffic section, so it loads lazily and shows a clean grid without captions by default. Committee pages use a card grid rather than a long table so the structure reads quickly on mobile.',
+      frontendEngineering:
+        'Built with HTML5, CSS3, JavaScript, and Bootstrap on the Versatile IT Solution platform with a custom CMS for gallery, news, and committee data management.',
+      resultsImpact:
+        'Delivered a live, maintained community website giving the organisation a credible public digital presence across Rajasthan, with ongoing self-service content updates through the admin panel.',
+      client: 'Akhil Rajasthan Jaikar Samaj Vikas Sanstha',
+      date: '2022-08-01',
+      role: 'Front-End Developer & Product Designer',
+      tools: ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap', 'jQuery', 'CMS'],
+      skillsDemonstrated: [
+        'Bilingual (Hindi/English) website design',
+        'Large gallery implementation with lazy loading',
+        'Community/NGO website design',
+        'Responsive mobile-first layout',
+        'CMS-driven content management',
+      ],
+      gallery: [
+        '/project-images/jaykar-samaj/screenshot-1.png',
+        '/project-images/jaykar-samaj/screenshot-2.png',
+        '/project-images/jaykar-samaj/screenshot-3.png',
+        '/project-images/jaykar-samaj/screenshot-4.png',
+        '/project-images/jaykar-samaj/screenshot-5.png',
+      ],
+      liveUrl: 'https://www.jaykarsamaj.in/home',
+      repoUrl: '',
+      featured: false,
+    },
+    {
+      id: 'proj-maheshwari-dental',
+      slug: 'maheshwari-dental-clinic',
+      title: 'Maheshwari Dental Clinic — Healthcare Website',
+      categoryId: 'cat-web-design',
+      coverImage: '/project-images/maheshwari-dental/screenshot-1.png',
+      shortDescription:
+        'Professional website for Dr. Sameer Maheshwari\'s dental clinic in Kota, Rajasthan — 30+ years senior Implantologist — with full treatment listings, facilities, gallery, and appointment contact.',
+      briefing:
+        'A professional healthcare website for Maheshwari Dental Clinic and Implant Centre, a dental practice in Kota, Rajasthan operated by Dr. Sameer Maheshwari, a senior Implantologist with 30+ years of experience. The site presents the clinic\'s full range of treatments, specialist facilities, doctor qualifications, patient gallery, and appointment contact.',
+      problemContext:
+        'The clinic needed a professional online presence to communicate its seniority, full range of treatments, and specialist qualifications to patients across the Kota and Hadoti region — going beyond a basic business listing to a content-rich healthcare website that builds credibility.',
+      targetUsers:
+        'Patients in Kota and surrounding areas looking for dental treatments, implants, cosmetic dentistry, or orthodontic care, and wanting to assess the clinic\'s credentials before booking an appointment.',
+      challenge:
+        'Presenting a comprehensive list of dental treatments (11+ procedures) and specialist facilities without overwhelming the visitor, while maintaining a clinical yet warm design that builds trust for a healthcare context.',
+      solutionApproach:
+        'Designed a structured multi-page site with a prominent "About Doctor" section establishing credentials (BDS, MDS Periodontology, MBA Hospital Management), a treatments index page with individual treatment descriptions, a facilities section covering four specialist areas, and a gallery page. The homepage leads with a benefit-focused hero and clear CTA.',
+      keyFeatures: [
+        'Hero with clear specialty positioning ("Best Dental Care Services")',
+        '30+ years experience highlighted on homepage',
+        'Doctor profile page with full qualification details',
+        'Treatments index: Veneers, Whitening, Implants, Root Canal, Crowns & Bridges, Dentures, Extractions, Gum Contouring, and more',
+        'Specialist facilities: Cosmetic Dentistry, Digital X-Ray, Dental Implant, Orthodontic Treatment',
+        'Patient photo gallery (40+ images)',
+        'Map-embedded contact page',
+        'Mobile-responsive layout',
+      ],
+      uxDecisions:
+        'The homepage leads with the doctor\'s credentials and years of experience before showing treatments — for healthcare, trust in the practitioner comes before interest in the procedures. Treatment pages use plain-language descriptions to make technical terms accessible to non-medical visitors.',
+      frontendEngineering:
+        'Built with HTML5, CSS3, Bootstrap, and JavaScript with a CMS for gallery and treatment content management.',
+      resultsImpact:
+        'Delivered a credibility-first healthcare website that gives the clinic a professional online presence matching the seniority and specialist positioning of a 30+ year Implantologist practice.',
+      client: 'Maheshwari Dental Clinic and Implant Centre',
+      date: '2023-01-15',
+      role: 'Front-End Developer & Product Designer',
+      tools: ['HTML5', 'CSS3', 'Bootstrap', 'JavaScript', 'CMS'],
+      skillsDemonstrated: [
+        'Healthcare website design',
+        'Trust-first content hierarchy for medical contexts',
+        'Treatment and services page design',
+        'Mobile-responsive layout',
+        'CMS integration',
+      ],
+      gallery: [
+        '/project-images/maheshwari-dental/screenshot-1.png',
+        '/project-images/maheshwari-dental/screenshot-2.png',
+        '/project-images/maheshwari-dental/screenshot-3.png',
+        '/project-images/maheshwari-dental/screenshot-4.png',
+        '/project-images/maheshwari-dental/screenshot-5.png',
+        '/project-images/maheshwari-dental/screenshot-6.png',
+      ],
+      liveUrl: 'https://maheshwaridentalclinic.org.in/home',
+      repoUrl: '',
+      featured: false,
+    },
+    {
+      id: 'proj-shree-nakoda-fincorp',
+      slug: 'shree-nakoda-fincorp',
+      title: 'Shree Nakoda Fin Corp — Finance & Loan Website',
+      categoryId: 'cat-web-design',
+      coverImage: '/project-images/shree-nakoda-fincorp/screenshot-1.png',
+      shortDescription:
+        'Multi-page website for an NBFC-tied vehicle and personal loan company based in Bhilwara and Chittorgarh, with full loan services listing, EMI calculator, partner logos, and a career section.',
+      briefing:
+        'A professional website for Shree Nakoda Fin Corp, a vehicle and personal finance company in Bhilwara and Chittorgarh, Rajasthan, associated with Tiffany Finance Pvt. Ltd. The site covers all loan products, company background, NBFC partner information, and career opportunities, with an EMI calculator and multi-city contact details.',
+      problemContext:
+        'The company needed a credible web presence to present its range of financial products and NBFC partnership to customers and dealers across Bhilwara and Chittorgarh — building trust for a financial services brand where credibility and transparency are critical.',
+      targetUsers:
+        'Customers looking for vehicle finance (two-wheeler, three-wheeler, car, EV, pre-owned car) or personal/group loans in the Bhilwara–Chittorgarh region, and dealers seeking an associated financier.',
+      challenge:
+        'Presenting a financial services brand with multiple loan categories and a new NBFC association in a way that builds trust quickly — without being overly corporate or visually cold — for a regional audience.',
+      solutionApproach:
+        'Designed a clean, professional website leading with the company\'s 15+ years of experience and NBFC association, with a services section per loan type, partner logo strip, EMI calculator, career section, and two-city contact block.',
+      keyFeatures: [
+        'Services section covering 7 loan types: Two-Wheeler, Three-Wheeler, Car, EV, Pre-Owned Car, Personal Loan, Group Loan (Women Empowerment Program)',
+        'NBFC association highlighted (Tiffany Finance Pvt. Ltd.)',
+        'EMI calculator',
+        'Partner/lender logo strip',
+        'Career page',
+        'Dual-city contact (Bhilwara & Chittorgarh offices)',
+        'Mobile-responsive layout',
+      ],
+      uxDecisions:
+        'The "15 years experience" and NBFC tie-up are surfaced in the above-fold section — for a financial product, those credibility signals reduce hesitation faster than any product description. Services are presented as named icons rather than a text list so they scan quickly.',
+      frontendEngineering:
+        'Built with HTML5, CSS3, Bootstrap, and JavaScript on the Versatile IT Solution CMS platform.',
+      resultsImpact:
+        'Delivered a live, credibility-first financial services website giving the company a professional digital front door across its two-city operating area.',
+      client: 'Shree Nakoda Fin Corp',
+      date: '2022-06-01',
+      role: 'Front-End Developer & Product Designer',
+      tools: ['HTML5', 'CSS3', 'Bootstrap', 'JavaScript', 'CMS'],
+      skillsDemonstrated: [
+        'Financial services website design',
+        'Trust-first content hierarchy',
+        'Multi-location business presentation',
+        'EMI calculator UI',
+        'Responsive layout',
+      ],
+      gallery: [
+        '/project-images/shree-nakoda-fincorp/screenshot-1.png',
+        '/project-images/shree-nakoda-fincorp/screenshot-2.png',
+        '/project-images/shree-nakoda-fincorp/screenshot-3.png',
+        '/project-images/shree-nakoda-fincorp/screenshot-4.png',
+        '/project-images/shree-nakoda-fincorp/screenshot-5.png',
+      ],
+      liveUrl: 'http://shreenakodafincorp.com/',
+      repoUrl: '',
+      featured: false,
+    },
+    {
+      id: 'proj-unique-karauli',
+      slug: 'unique-karauli',
+      title: 'Unique Karauli — Multi-Category Business Website',
+      categoryId: 'cat-web-design',
+      coverImage: '/project-images/unique-karauli/screenshot-1.png',
+      shortDescription:
+        'Business website for Unique, a multi-category company based in Karauli, Rajasthan, with responsive design and CMS-managed content.',
+      briefing:
+        'A professional business website for Unique, a company based in Karauli, Rajasthan. Designed and developed as a responsive multi-page informational site with admin-managed content.',
+      problemContext:
+        'The business needed a professional web presence to establish its credibility and reach online audiences in the Karauli region.',
+      targetUsers:
+        'Customers, partners, and stakeholders in the Karauli area looking for information about the company\'s offerings and contact details.',
+      challenge:
+        'Delivering a clean, professional design that works across device sizes for a regional business audience with varying internet speeds.',
+      solutionApproach:
+        'Built a lightweight, fast-loading multi-page website with a clear homepage structure, services section, and contact page, using Bootstrap for responsive layout and a CMS for ongoing content management.',
+      keyFeatures: [
+        'Responsive multi-page design',
+        'Services and about sections',
+        'Contact page with location details',
+        'CMS-managed content',
+        'Mobile-first layout',
+      ],
+      uxDecisions:
+        'Prioritised fast load time and clear navigation for a regional audience accessing the site on mobile networks.',
+      frontendEngineering:
+        'Built with HTML5, CSS3, Bootstrap, and JavaScript on the Versatile IT Solution CMS platform.',
+      resultsImpact:
+        'Delivered a professional live website giving the business a credible online presence in the Karauli market.',
+      client: 'Unique Karauli',
+      date: '2022-09-01',
+      role: 'Front-End Developer & Product Designer',
+      tools: ['HTML5', 'CSS3', 'Bootstrap', 'JavaScript', 'CMS'],
+      skillsDemonstrated: [
+        'Regional business website design',
+        'Responsive layout',
+        'CMS integration',
+        'Mobile-first design',
+      ],
+      gallery: [
+        '/project-images/unique-karauli/screenshot-1.png',
+      ],
+      liveUrl: 'https://www.uniquekarauli.com/home',
+      repoUrl: '',
+      featured: false,
+    },
+    {
+      id: 'proj-suit-wala',
+      slug: 'suit-wala',
+      title: 'Suit Wala — Men\'s Fashion & Suits Retail Website',
+      categoryId: 'cat-web-design',
+      coverImage: '/project-images/suit-wala/screenshot-1.png',
+      shortDescription:
+        'E-commerce-style website for a Bhilwara-based men\'s fashion retailer selling 3-piece suits, blazers, Jodhpuri suits, and Kurta Pajamas — with a full product gallery, video gallery, and career section.',
+      briefing:
+        'A product-showcase website for Suit Wala, a leading men\'s fashion retailer established in 2011 in Bhilwara, Rajasthan, operated by Mr. Rakesh Singhvi with 13+ years of industry experience. The site presents the full range of men\'s wedding and formal wear — 3-piece suits, blazers, Jodhpuri suits, Kothi, and Kurta Pajama — with an extensive photo and video gallery.',
+      problemContext:
+        'The store\'s products are highly visual — colour, fabric quality, and style are the key purchase drivers — so the website needed to function as a strong visual showcase rather than a simple business listing, giving customers a sense of the range before visiting the showroom.',
+      targetUsers:
+        'Men and wedding shoppers in Bhilwara and surrounding areas looking for premium formal and wedding wear, and online browsers discovering the brand via search.',
+      challenge:
+        'Showcasing a wide product range (multiple categories: Kurta Pajama, Jodhpuri Suits, Blazers, 3-piece Suits) in a visually compelling way, with a video gallery that highlights the fabric quality and style that differentiates the brand.',
+      solutionApproach:
+        'Designed a product-grid layout with individual product pages and a two-gallery system — photo gallery and video gallery — to give visitors the closest possible experience to seeing the products in person. The homepage hero leads with aspirational fashion copy and the brand\'s key differentiators.',
+      keyFeatures: [
+        'Product catalogue: Kurta Pajama, Jodhpuri Suits, Blazers, 3-piece Suits, 4-piece Suits, Kothi',
+        'Individual product detail pages',
+        'Photo gallery',
+        'Video gallery (YouTube integration)',
+        'Career section',
+        'Social media integration (Facebook, Instagram, YouTube)',
+        'Map-embedded contact page',
+        'Mobile-responsive layout',
+      ],
+      uxDecisions:
+        'The product grid uses large, portrait-format images to show the full suit — the cut and silhouette are what sells the product. The video gallery is a first-class navigation item, not hidden in a sub-menu, because video is the most effective medium for communicating fabric quality and movement.',
+      frontendEngineering:
+        'Built with HTML5, CSS3, Bootstrap, and JavaScript with a CMS for product and gallery management.',
+      resultsImpact:
+        'Delivered a visual-first retail website that functions as a 24/7 product showcase for a 13-year-old fashion brand, driving footfall to the Bhilwara showroom.',
+      client: 'Suit Wala',
+      date: '2022-11-01',
+      role: 'Front-End Developer & Product Designer',
+      tools: ['HTML5', 'CSS3', 'Bootstrap', 'JavaScript', 'CMS'],
+      skillsDemonstrated: [
+        'Retail/fashion website design',
+        'Product catalogue and detail page design',
+        'Video gallery integration',
+        'Visual-first layout design',
+        'Mobile-responsive layout',
+      ],
+      gallery: [
+        '/project-images/suit-wala/screenshot-1.png',
+        '/project-images/suit-wala/screenshot-2.png',
+        '/project-images/suit-wala/screenshot-3.png',
+        '/project-images/suit-wala/screenshot-4.png',
+        '/project-images/suit-wala/screenshot-5.png',
+      ],
+      liveUrl: 'https://www.suitwalas.com/home',
+      repoUrl: '',
+      featured: false,
+    },
+    {
+      id: 'proj-shubh-fabrics',
+      slug: 'shubh-fabrics',
+      title: 'Shubh Fabrics — Textile Manufacturing & Export Website',
+      categoryId: 'cat-web-design',
+      coverImage: '/project-images/shubh-fabrics/screenshot-1.png',
+      shortDescription:
+        'Corporate website for Shubh Fabrics Limited (Ajay Sulz), a Bhilwara-based public limited company manufacturing, wholesaling, and exporting polyester, cotton, and suiting fabrics since 1988.',
+      briefing:
+        'A corporate product website for Shubh Fabrics Limited (brand: Ajay Sulz), a public limited company established in 1988 in Bhilwara, Rajasthan, engaged in manufacturing, wholesaling, and exporting polyester, cotton, textile, suiting, and shirt fabrics. The site presents the company\'s full product range, client logos, and contact information for domestic and international buyers.',
+      problemContext:
+        'As a manufacturing and export company with international reach, Shubh Fabrics needed a corporate website that communicates product range and brand credibility to wholesale buyers, export partners, and distributors — not just a local audience.',
+      targetUsers:
+        'Wholesale buyers, fabric distributors, and export partners in domestic and international markets looking to evaluate the company\'s product range and establish a business relationship.',
+      challenge:
+        'Presenting a B2B textile manufacturing company in a way that communicates scale, product breadth, and export credibility to an international buyer audience, while remaining accessible for local wholesale inquiries.',
+      solutionApproach:
+        'Designed a clean, corporate-positioned site with a product section covering five fabric categories, a client logo strip demonstrating established relationships, a gallery, and a contact page. The tagline ("Style for the leading personality in you") and hero imagery position the brand aspirationally within the fabric quality tier.',
+      keyFeatures: [
+        'Product catalogue: Polyester Fabric, Cotton Fabric, Textile Fabric, Suiting Fabric, Shirt Fabric',
+        'Individual product detail pages',
+        'Client logo strip',
+        'Photo gallery',
+        'Career section',
+        'Contact page with full address (Basant Vihar, Bhilwara)',
+        'Mobile-responsive layout',
+      ],
+      uxDecisions:
+        'The client logo strip is positioned prominently on the homepage — for a B2B textile company, established client relationships are the strongest credibility signal. Product categories use large fabric-texture images rather than catalogue-style small swatches to convey quality.',
+      frontendEngineering:
+        'Built with HTML5, CSS3, Bootstrap, and JavaScript with a CMS for product and gallery management.',
+      resultsImpact:
+        'Delivered a corporate-grade web presence for a 35+ year manufacturing company, supporting domestic and international wholesale outreach.',
+      client: 'Shubh Fabrics Limited (Ajay Sulz)',
+      date: '2022-10-01',
+      role: 'Front-End Developer & Product Designer',
+      tools: ['HTML5', 'CSS3', 'Bootstrap', 'JavaScript', 'CMS'],
+      skillsDemonstrated: [
+        'B2B / manufacturing corporate website design',
+        'Product catalogue design',
+        'Export/international-audience positioning',
+        'Client logo and social proof design',
+        'Responsive layout',
+      ],
+      gallery: [
+        '/project-images/shubh-fabrics/screenshot-1.png',
+        '/project-images/shubh-fabrics/screenshot-2.png',
+        '/project-images/shubh-fabrics/screenshot-3.png',
+        '/project-images/shubh-fabrics/screenshot-4.png',
+        '/project-images/shubh-fabrics/screenshot-5.png',
+      ],
+      liveUrl: 'https://shubhfabrics.com/home',
+      repoUrl: '',
+      featured: false,
+    },
+    {
+      id: 'proj-happy-life-care',
+      slug: 'happy-life-care',
+      title: 'Happy Life Care — Direct Selling Healthcare Website',
+      categoryId: 'cat-web-design',
+      coverImage: '/project-images/happy-life-care/screenshot-1.png',
+      shortDescription:
+        'Full-featured website and distributor portal for a direct-selling healthcare company in Gujarat, with product catalogue, distributor login, member joining, photo/video gallery, and downloads.',
+      briefing:
+        'A multi-section website and distributor web portal for Happy Life Care, a direct-selling healthcare company based in Bhavnagar, Gujarat. The site covers the company\'s full herbal healthcare product catalogue, business opportunity presentation, distributor login and member joining portal, legal documents, photo and video gallery, and downloadable business resources.',
+      problemContext:
+        'Direct-selling companies need two distinct audiences served from the same website — retail customers browsing products, and existing or prospective distributors accessing the business opportunity, member portal, and compliance documents. The site needed to serve both clearly without one audience experience undermining the other.',
+      targetUsers:
+        'Retail customers interested in the company\'s herbal health products; existing distributors who need to log in, access downloads, and manage their business; and prospective distributors evaluating the income opportunity.',
+      challenge:
+        'Balancing the product/lifestyle presentation for retail customers with the structured business-opportunity and compliance content required for a direct-selling company — including legal documents (DSA terms, privacy policy, disclaimer) and a distributor member portal — without the site feeling split between two brands.',
+      solutionApproach:
+        'Designed a homepage that leads with the product benefit story and business opportunity, with clear CTA paths to both "Login" (existing distributors) and "Join Us" (prospective distributors). Products, gallery, legal, and download pages are all accessible from the main nav. The distributor portal is integrated via a login-gated section.',
+      keyFeatures: [
+        'Product catalogue: 15+ herbal healthcare products (Daily Churan, Protein Powder, Noni, Hair Oil, Toothpaste, etc.)',
+        'Business opportunity section',
+        'Distributor login portal',
+        'Member joining / registration flow',
+        'Photo gallery and video gallery',
+        'PDF downloads (business profile, legal documents)',
+        'Legal compliance pages: Privacy Policy, DSA Terms, Disclaimer, Shipping',
+        'Multi-language hero content (Hindi + English)',
+        'Mobile-responsive layout',
+      ],
+      uxDecisions:
+        'The Login and Join Us buttons are surfaced in the top nav on every page — for a direct-selling site, the distributor conversion funnel is as important as the retail product funnel. Legal and compliance pages are accessible from the footer to meet direct-selling regulatory requirements without cluttering the main navigation.',
+      frontendEngineering:
+        'Built on the Versatile IT Solution CMS platform with ASP.NET for the distributor portal, member joining, and PDF download functionality.',
+      resultsImpact:
+        'Delivered a live direct-selling platform serving dual audiences — retail customers and distributors — with full product catalogue, business opportunity, member portal, and regulatory compliance content in a single unified website.',
+      client: 'Happy Life Care',
+      date: '2023-02-01',
+      role: 'Front-End Developer & Product Designer',
+      tools: ['HTML5', 'CSS3', 'Bootstrap', 'JavaScript', 'ASP.NET', 'CMS'],
+      skillsDemonstrated: [
+        'Direct-selling / MLM website design',
+        'Dual-audience (retail + distributor) UX design',
+        'Member portal and login/join flow design',
+        'Legal compliance page design',
+        'Product catalogue design',
+        'Responsive layout',
+      ],
+      gallery: [
+        '/project-images/happy-life-care/screenshot-1.png',
+        '/project-images/happy-life-care/screenshot-2.png',
+      ],
+      liveUrl: 'https://happylifecare.in/',
+      repoUrl: '',
+      featured: false,
+    },
+    {
+      id: 'proj-agw-lifecare',
+      slug: 'agw-lifecare',
+      title: 'AGW Lifecare Solutions — Direct Selling Healthcare Website',
+      categoryId: 'cat-web-design',
+      coverImage: '/project-images/agw-lifecare/screenshot-1.png',
+      shortDescription:
+        'Corporate website and distributor portal for AGW Lifecare Solutions Pvt. Ltd., a direct-selling herbal healthcare company based in Dehradun, with product catalogue, franchise login, member joining, and full legal compliance pages.',
+      briefing:
+        'A multi-section website and distributor portal for AGW Lifecare Solutions Pvt. Ltd., a direct-selling herbal healthcare company headquartered in Dehradun, Uttarakhand. The site covers the company\'s healthcare product catalogue, business opportunity, franchise and member portals, photo gallery (distributor recognition), and full legal/compliance documentation.',
+      problemContext:
+        'AGW Lifecare needed a website that serves three distinct audiences simultaneously: retail customers evaluating products, distributors needing to log in and manage their business, and prospective franchise partners evaluating the business opportunity — each with different intent and different content needs.',
+      targetUsers:
+        'Retail customers exploring herbal healthcare products; existing distributors and franchisees accessing the member portal; and prospective distributors/franchise partners evaluating the income opportunity across North India.',
+      challenge:
+        'Designing a site that clearly routes three different audience types (customers, members, franchise partners) while maintaining a unified brand identity, meeting direct-selling regulatory compliance requirements, and running a photo gallery that recognises distributor achievements.',
+      solutionApproach:
+        'Designed a homepage that leads with the product and lifestyle story, with three prominent access points: Login, Franchise Login, and Join Us. The photo gallery doubles as a distributor recognition showcase, which is a motivation and recruitment tool for the network. Legal compliance pages (Privacy, Shipping, Terms, Disclaimer, FAQ) are linked from footer and a dedicated Legals section.',
+      keyFeatures: [
+        'Product catalogue: 8+ herbal healthcare products (He Revive, She Revive, Facewash, Onion Oil, Tulsi Drop, Digestive Powder, Goat Milk Shampoo, etc.)',
+        'Business opportunity section with 20+ years experience highlight',
+        'Member login portal',
+        'Franchise login portal',
+        'Member joining / registration flow',
+        'Photo gallery: distributor recognition showcase',
+        'Video gallery',
+        'PDF downloads (business profile)',
+        'Legal compliance pages: Privacy Policy, Shipping, Terms, Disclaimer, FAQ, Grievance',
+        'Income Tax notice (PAN-Aadhaar link) banner',
+        'Mobile-responsive layout',
+      ],
+      uxDecisions:
+        'Three separate access CTAs (Login, Franchise Login, Join Us) are surfaced at the top of every page to make the routing decision immediate and unambiguous for each visitor type. The photo gallery features named distributor achievements rather than generic lifestyle images, which serves as both proof-of-results and a network recruitment tool.',
+      frontendEngineering:
+        'Built on the Versatile IT Solution CMS platform with ASP.NET for the member and franchise panels, joining flow, and PDF download functionality.',
+      resultsImpact:
+        'Delivered a live direct-selling platform with separate access paths for three audience types, full product and opportunity content, regulatory compliance documentation, and a distributor recognition gallery serving the North India network.',
+      client: 'AGW Lifecare Solutions Pvt. Ltd.',
+      date: '2023-03-15',
+      role: 'Front-End Developer & Product Designer',
+      tools: ['HTML5', 'CSS3', 'Bootstrap', 'JavaScript', 'ASP.NET', 'CMS'],
+      skillsDemonstrated: [
+        'Direct-selling / MLM website design',
+        'Multi-audience (customer + member + franchise) UX routing',
+        'Member and franchise portal design',
+        'Distributor recognition gallery design',
+        'Legal compliance page architecture',
+        'Responsive layout',
+      ],
+      gallery: [
+        '/project-images/agw-lifecare/screenshot-1.png',
+        '/project-images/agw-lifecare/screenshot-2.png',
+        '/project-images/agw-lifecare/screenshot-3.png',
+      ],
+      liveUrl: 'http://www.agwlifecare.com/',
+      repoUrl: '',
+      featured: false,
+    },
+    {
+      id: 'proj-novabiz-global',
+      slug: 'novabiz-global',
+      title: 'Novabiz Global — Direct Selling Platform & Website',
+      categoryId: 'cat-web-design',
+      coverImage: '/project-images/novabiz-global/screenshot-1.png',
+      shortDescription:
+        'Website and member portal for Novabiz Global Pvt. Ltd., a Gurugram-based ISO 9001:2015 certified direct-selling company, with 40+ product catalogue, franchise and member login, QR payment, and mobile app download links.',
+      briefing:
+        'A full-featured website and member portal for Novabiz Global Pvt. Ltd., an ISO 9001:2015 certified direct-selling company headquartered in Gurugram, Haryana. The site serves retail customers, existing members, and prospective distributors with a 40+ product catalogue, business opportunity content, franchise and member login portals, photo and video galleries, legal compliance pages, and quick links to mobile app and QR-based payment.',
+      problemContext:
+        'Novabiz Global operates a national direct-selling network and needed a website that could simultaneously serve product customers, manage distributor recruitment, provide member and franchise portal access, and meet regulatory compliance requirements for a direct-selling entity — all while projecting an ISO-certified, professional brand.',
+      targetUsers:
+        'Retail customers evaluating healthcare and wellness products; existing distributors and members needing portal access; prospective franchise partners evaluating the business; and the company\'s national distributor network across India.',
+      challenge:
+        'Designing a clean, professional website for a company with 40+ products, multiple user types (retail/member/franchise), a national audience, and strict direct-selling regulatory requirements — without the page feeling overloaded or the compliance content undermining the brand appeal.',
+      solutionApproach:
+        'Structured the site around a multi-tab homepage that routes visitor types early: product shoppers to the catalogue, members to login, prospects to the opportunity section. The 40+ product grid is paginated and visually dense. Legal compliance section (Security & Privacy, Terms, Grievance, Social Media Policy, Shipping Policy) is comprehensive and accessible from the footer. Quick Pay QR code and app store links are surfaced prominently for existing members.',
+      keyFeatures: [
+        '40+ product catalogue (health supplements, personal care, nutrition)',
+        'ISO 9001:2015 certification highlighted',
+        'Member login and franchise login portals',
+        'Register as Franchise flow',
+        'Member joining / registration flow',
+        'Photo gallery and video gallery',
+        'PDF downloads section',
+        'QR code for quick payment (member transactions)',
+        'Google Play Store and App Store download links',
+        'Legal compliance pages: Privacy, Terms, Grievance, Social Media Policy, Shipping Policy',
+        'Dual customer care numbers (North India + general)',
+        'Mobile-responsive layout',
+      ],
+      uxDecisions:
+        'The Quick Pay QR code and app download links are surfaced in the footer — existing members need fast access to these utilities, and putting them in the nav would confuse first-time visitors. The product grid uses compact cards with category grouping to make 40+ products browsable without a full e-commerce filter UI.',
+      frontendEngineering:
+        'Built on the Versatile IT Solution CMS platform with ASP.NET for the member portal, franchise panel, and joining flow functionality.',
+      resultsImpact:
+        'Delivered a national-scale direct-selling platform website for an ISO-certified company, serving multi-audience needs with full product catalogue, member portal, compliance documentation, and QR payment and app access.',
+      client: 'Novabiz Global Pvt. Ltd.',
+      date: '2023-05-01',
+      role: 'Front-End Developer & Product Designer',
+      tools: ['HTML5', 'CSS3', 'Bootstrap', 'JavaScript', 'ASP.NET', 'CMS'],
+      skillsDemonstrated: [
+        'Direct-selling platform website design',
+        'Large product catalogue design (40+ products)',
+        'Multi-audience portal routing (customer / member / franchise)',
+        'QR payment and app download integration',
+        'Legal compliance page architecture for direct-selling entities',
+        'Responsive layout for national audience',
+      ],
+      gallery: [
+        '/project-images/novabiz-global/screenshot-1.png',
+        '/project-images/novabiz-global/screenshot-2.png',
+      ],
+      liveUrl: 'https://novabizglobal.com/',
+      repoUrl: '',
+      featured: false,
+    },
+    {
+      id: 'proj-eveda-healthcare',
+      slug: 'eveda-healthcare',
+      title: 'Eveda Healthcare — Wellness E-Commerce & Network Platform',
+      categoryId: 'cat-web-design',
+      coverImage: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1200&auto=format&fit=crop',
+      shortDescription:
+        'WordPress + WooCommerce wellness e-commerce and practitioner/stockist network platform built with Elementor — with product catalogue (Health Supplements, Cosmetics, Sports Nutrition, Bundles), practitioner and stockist registration portals, and shopping cart.',
+      briefing:
+        'A WordPress and WooCommerce-based wellness e-commerce and network platform for Eveda Healthcare, a wellness brand operating across a practitioner and stockist network. The site serves three audience types — retail customers, practitioners, and stockists — with a fully functional product catalogue, shopping cart, category browsing, and separate registration portals for practitioners and stockists. Built with Elementor for the design system and page layouts.',
+      problemContext:
+        'Eveda Healthcare needed a platform that goes beyond a simple product listing — they operate a network where practitioners and stockists are both distribution points and brand partners. The website needed to serve retail customers buying direct, practitioners registering for professional access, and stockists registering as resale partners, all from a single domain.',
+      targetUsers:
+        'Retail customers buying wellness products online; registered practitioners accessing bulk pricing and professional resources; and stockists registering as local distribution points for Eveda products.',
+      challenge:
+        'Building a unified platform that seamlessly handles e-commerce (cart, checkout, product categories, best sellers) alongside two distinct professional network registration flows (Practitioner and Stockist) — without the commercial and professional sections feeling disconnected.',
+      solutionApproach:
+        'Used WordPress with WooCommerce for the full e-commerce layer (product catalogue, cart, categories, best sellers) and Elementor for the design system and custom page layouts. Separate Practitioner and Stockist registration pages were designed with clear value-proposition copy before the registration CTA. Customer testimonials are segmented into three tabs (Customer Feedback, Practitioner Stories, Stockist Spotlights) to build credibility for each audience type.',
+      keyFeatures: [
+        'WooCommerce product catalogue: Health Supplements, Natural Cosmetics, Sports Nutrition, Product Bundles',
+        'Shopping cart and checkout flow',
+        'Best sellers section on homepage',
+        'Register as Practitioner flow',
+        'Register as Stockist flow',
+        'Locate Stockists feature',
+        'Segmented testimonials: Customer Feedback, Practitioner Stories, Stockist Spotlights',
+        'Newsletter subscription',
+        'Elementor-built custom layouts',
+        'Mobile-responsive WordPress theme',
+        'Social media links (Facebook, LinkedIn, X, Instagram)',
+      ],
+      uxDecisions:
+        'The homepage leads with two equal-priority CTAs — "Locate Stockists" and "Explore Products" — because new visitors split between wanting to find local product access and browsing the catalogue. The three-tab testimonial section is a deliberate trust-building device: each audience type sees social proof from people in their own role, not generic reviews.',
+      frontendEngineering:
+        'Built on WordPress with WooCommerce for e-commerce functionality, Elementor 4.x for page building and design system, with custom CSS for branding and layout refinements.',
+      resultsImpact:
+        'Delivered a fully functional e-commerce and network platform supporting retail sales, practitioner registration, and stockist onboarding — a single website serving three distinct audience journeys.',
+      client: 'Eveda Healthcare',
+      date: '2026-02-01',
+      role: 'Front-End Developer & Product Designer',
+      tools: ['WordPress', 'WooCommerce', 'Elementor', 'CSS', 'PHP'],
+      skillsDemonstrated: [
+        'WordPress + WooCommerce e-commerce development',
+        'Elementor page builder design system',
+        'Multi-audience (customer / practitioner / stockist) UX design',
+        'Product catalogue and shopping cart implementation',
+        'Network platform registration flow design',
+        'Segmented social proof design',
+      ],
+      gallery: [
+        'https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1200&auto=format&fit=crop',
+      ],
+      liveUrl: 'https://www.evedahealthcare.com/',
       repoUrl: '',
       featured: false,
     },
