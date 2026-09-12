@@ -6,7 +6,7 @@ const defaultContent = {
   // Bump this whenever defaultContent.js's projects/categories/etc change in
   // a way that should override what's already cached in a visitor's browser
   // (see src/utils/storage.js and ContentContext.jsx for how this is used).
-  seedVersion: 15,
+  seedVersion: 16,
 
   site: {
     title: 'Rahul Mathur',
@@ -107,7 +107,7 @@ const defaultContent = {
       categoryId: 'cat-web-software',
       coverImage: '/project-images/fire-asset/screenshot-1.png',
       shortDescription:
-        'A full-stack fire-safety compliance platform: QR-code asset registry, offline-capable mobile scanner app, and a real-time web admin dashboard — replacing paper inspection logs with a single auditable system.',
+      'A three-part enterprise fire-safety compliance platform: a Node.js/Express/PostgreSQL REST API, a React/Vite admin dashboard with real-time exception surfacing, and a React Native/Expo offline-first mobile scanner app — all tied together by QR-code asset identity, JWT role-based access, automatic background sync, and PDF/Excel audit exports.',
       briefing:
         'Fire Asset is a multi-component fire-safety compliance platform that replaces paper extinguisher and hydrant inspection logs with a QR-code-driven workflow spanning a Node.js/PostgreSQL backend API, a React web admin dashboard, and a React Native mobile scanner app. It covers the full asset lifecycle: registration, scheduled inspections, offline field capture, automatic sync, and audit-ready PDF/Excel exports.',
       problemContext:
@@ -171,7 +171,7 @@ const defaultContent = {
       categoryId: 'cat-web-software',
       coverImage: '/project-images/abhivyakti/screenshot-1.png',
       shortDescription:
-        'A bilingual (Hindi/English) employee suggestion-box portal with voice-to-text input, image attachments, a reward-tracking system, and role-scoped admin dashboards — built on PHP 8, MySQL, and a QR-based submission workflow.',
+      'Bilingual (Hindi/English) employee suggestion portal for RSWM Ltd. with voice-to-text submission, drag-and-drop image upload, QR-code delivery per unit, a four-tier role model (Super Admin / Central Admin / Unit Admin / User), Chart.js analytics dashboards, DataTables reporting, a reward-tracking system, and full security hardening (CSRF, bcrypt, PDO prepared statements).',
       briefing:
         'Abhivyakti ("expression" in Hindi) is a bilingual employee suggestion-box web portal that lets staff submit ideas in Hindi or English — by typing or speaking — and gives management tiered, role-scoped dashboards to track, categorize, review, reward, and export suggestions. A QR code on each unit\'s notice board sends employees straight to the submission form without needing to remember a URL.',
       problemContext:
@@ -247,7 +247,7 @@ const defaultContent = {
       categoryId: 'cat-web-software',
       coverImage: '/project-images/staff-goodwork/screenshot-1.png',
       shortDescription:
-        'A multi-unit HR portal that automates overtime calculation (daily → hourly → OT rate formula with a 4-hour minimum threshold), with three-tier role-based access, CSV bulk import, and payroll-ready exports.',
+      'Multi-unit HR overtime portal for RSWM Ltd. that automates OT pay calculation (monthly salary → daily → hourly → OT rate formula with a 4-hour minimum payable threshold) across a three-tier role hierarchy. Includes CSV bulk import, employee statements, department-wise payroll exports, audit trail, and an installer for rapid server deployment.',
       briefing:
         'Staff GoodWork is a PHP/MySQL HR portal that automates overtime calculation and reporting for organizations running multiple business units. It encodes the payroll formula (monthly salary → daily rate → hourly rate → OT rate, with a 4-hour minimum payable threshold) so every entry is calculated consistently, and it gives three tiers of admin (Super Admin / Central Admin / Unit Admin) appropriately scoped access to data and reports.',
       problemContext:
@@ -310,7 +310,7 @@ const defaultContent = {
       categoryId: 'cat-web-software',
       coverImage: '/project-images/visitor/screenshot-1.png',
       shortDescription:
-        'A visitor check-in/check-out system with photo capture and automated host email notifications, deployed across several facility locations.',
+      'Multi-branch visitor gate-management platform for RSWM Ltd.: a PHP/MySQL web admin portal and a companion React Native mobile app. Covers check-in/check-out with photo capture, appointment scheduling, host-employee push notifications, master data management (departments, designations, gate employees), and inside/outside visitor and date-wise reporting.',
       briefing:
         "Visitor is a multi-branch gate-management system that digitizes the front-desk visitor log — capturing entry/exit times and a photo for every visitor, and automatically emailing the host employee the moment their guest arrives.",
       problemContext:
@@ -360,7 +360,7 @@ const defaultContent = {
       ],
       liveUrl: 'https://apps.lnjbhilwara.com/api/admin/login.php',
       repoUrl: '',
-      featured: false,
+      featured: true,
     },
     {
       id: 'proj-labor-management',
@@ -369,7 +369,7 @@ const defaultContent = {
       categoryId: 'cat-web-software',
       coverImage: '/project-images/labor-management/screenshot-1.png',
       shortDescription:
-        'A full-stack Node.js/PostgreSQL + React system for multi-unit labor attendance tracking, automated financial-loss calculation, and a rule-based absenteeism forecast engine driven by origin-risk calendars (festivals, crops, elections, weather).',
+      'Enterprise workforce management platform (EWMS) for RSWM Ltd. spanning a React/Vite frontend and a Node.js/Express/PostgreSQL API. Covers 847-employee attendance across 4 units, automated financial-loss calculation (pluggable JSONB formula engine), real-time labor-loss trend dashboard, department shortage alerts, contractor management, and a rule-based absenteeism forecast engine driven by origin-risk calendars (festivals, crop seasons, elections, weather).',
       briefing:
         'Labor Management System is a multi-phase enterprise platform for industrial organizations that tracks daily workforce attendance across units and shifts, calculates financial losses from absenteeism using a pluggable formula engine, and forecasts future absence risk for the next 7/15/30 days based on employees\' home-state origin and upcoming calendar events (festivals, crop seasons, marriage seasons, elections, weather). The backend is an Express 5 + Sequelize + PostgreSQL API; the frontend is a React + Vite admin dashboard.',
       problemContext:
@@ -432,7 +432,7 @@ const defaultContent = {
       ],
       liveUrl: '',
       repoUrl: '',
-      featured: false,
+      featured: true,
     },
     {
       id: 'proj-employee-event-reminder',
@@ -441,7 +441,7 @@ const defaultContent = {
       categoryId: 'cat-web-software',
       coverImage: '/project-images/employee-reminder/screenshot-1.png',
       shortDescription:
-        'A self-contained PHP 8 application that tracks employee birthdays, marriage anniversaries, and work anniversaries across business units and automatically sends personalized reminder emails to both the employee and all their unit colleagues — with per-unit sender identity, idempotent delivery, and customizable email templates.',
+      'Self-contained PHP 8 platform that auto-sends two personalised emails per employee event (birthday, marriage anniversary, work anniversary): a wish to the employee and individual notifications to every unit colleague. Features idempotent delivery (email_logs dedup table), per-unit sender identity, editable named-placeholder templates, Excel bulk import, rate-limited login, CSRF protection, and CLI-safe migration/seed tools.',
       briefing:
         'Employee Event Reminder is a PHP 8 web application and CLI cron tool that automatically sends two kinds of email for each employee life event (birthday, marriage anniversary, work anniversary): a warm personal wishing email to the employee themselves, and individual notification emails to every active colleague in the same unit. Each unit can have its own From address, and all templates are editable through the admin portal with named placeholders ({{employee_name}}, {{years_completed}}, etc.).',
       problemContext:
@@ -503,7 +503,7 @@ const defaultContent = {
       ],
       liveUrl: 'https://apps.lnjbhilwara.com/employee-event-reminder/index.php?route=login',
       repoUrl: '',
-      featured: false,
+      featured: true,
     },
     // ─────────────────────────────────────────────────────────
     // MOBILE APPS
@@ -515,7 +515,7 @@ const defaultContent = {
       categoryId: 'cat-mobile-app',
       coverImage: '/project-images/trade-mania/screenshot-1.jpg',
       shortDescription:
-        'A cross-platform React Native / Expo trading app with live market index data, AI-assisted trade signals, sentiment-tagged financial news, push notifications, OTP authentication, Firebase integration, and background news-check plugins.',
+      'Cross-platform React Native/Expo market-signals app with live NSE/BSE index data, AI-assisted trade signals, sentiment-tagged financial news (Bullish/Bearish/Neutral), Firebase/APNs push notifications via direct device tokens, OTP-based mobile auth with SMS autofill, and three custom Expo config plugins (background news check, voice notifications, native storage bridge).',
       briefing:
         'Trade Mania is a cross-platform mobile app for retail traders built with React Native and Expo, delivering live market index data, an AI-assisted trade signal feed, sentiment-scored financial news (Bullish/Bearish/Neutral tags), price-alert push notifications, and OTP-based onboarding — all wired into a clean services layer and a Zustand store, with three custom Expo config plugins extending native capabilities.',
       problemContext:
@@ -583,7 +583,7 @@ const defaultContent = {
       categoryId: 'cat-mobile-app',
       coverImage: '/project-images/nav-yuvak-mandal/screenshot-1.jpg',
       shortDescription:
-        'A community and social-welfare app for an NGO, covering membership, blood donation drives, events, and donations.',
+      'Community engagement mobile app for Mahaveer Nav Yuvak Mandal NGO — animated onboarding, OTP login, membership registration, and a bottom-tab dashboard covering blood-donation drives, events, donation campaigns, and member profiles. Built with React Native, Expo, and TypeScript with reusable form/card component library.',
       briefing:
         'A community app built for the Mahaveer Nav Yuvak Mandal organization, giving members one place to register, follow events, coordinate blood-donation drives, and contribute to donation campaigns from their phone.',
       problemContext:
@@ -634,7 +634,7 @@ const defaultContent = {
       ],
       liveUrl: '',
       repoUrl: '',
-      featured: false,
+      featured: true,
     },
     {
       id: 'proj-fire-asset-mobile',
@@ -765,7 +765,7 @@ const defaultContent = {
       categoryId: 'cat-ux-ui',
       coverImage: '/project-images/socialhub/screenshot-1.png',
       shortDescription:
-        'A social media analytics and scheduling dashboard — eight full pages (Overview, Analytics, Audience, Posts, Calendar, Messages, Reports, Settings) taken from Figma design to a fully coded React + TypeScript application.',
+      'Design-to-code implementation of a social media analytics dashboard Figma design system — eight full page routes (Overview, Analytics, Audience, Posts, Calendar, Messages, Reports, Settings) built in React/TypeScript/Vite with Recharts data visualisations, Tailwind CSS matched to Figma design tokens, and shared chart/card components reused across all pages.',
       briefing:
         'SocialHub is a social media marketing analytics dashboard taken from an existing Figma design system all the way through to a fully coded, componentized React + TypeScript application. It covers eight page routes with shared chart and card components, a platform-by-platform breakdown, a content calendar, an activity feed, audience analytics, and a reports page.',
       problemContext:
@@ -824,7 +824,7 @@ const defaultContent = {
       categoryId: 'cat-ux-ui',
       coverImage: '/project-images/bizmanager/screenshot-1.png',
       shortDescription:
-        'A full-featured React + TypeScript business management dashboard with animated sidebar navigation, a project tracker, team management with member detail pages, analytics, notifications, and settings — built with shadcn/ui, MUI, Radix UI, and Framer Motion.',
+      'Business management dashboard SPA with an animated collapsible sidebar (Framer Motion spring physics), auth-gated routing (RequireAuth), 9 full page routes including Project Detail and Team Member Detail pages, and a layered component stack of shadcn/ui, Radix UI, MUI, and Lucide React unified by Tailwind CSS v4.',
       briefing:
         'BizManager is a business management dashboard application built with React, TypeScript, and a rich component stack (shadcn/ui, MUI, Radix UI primitives) covering nine page routes: Dashboard, Analytics, Projects, Project Detail, Team, Team Member Detail, Notifications, and Settings. It features an animated collapsible sidebar, auth-gated routing, and polished micro-interactions via Framer Motion.',
       problemContext:
@@ -1382,60 +1382,76 @@ const defaultContent = {
       featured: false,
     },
     {
-      id: 'proj-eveda-healthcare',
-      slug: 'eveda-healthcare',
-      title: 'Eveda Healthcare — Wellness E-Commerce & Network Platform',
-      categoryId: 'cat-web-design',
-      coverImage: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1200&auto=format&fit=crop',
+      id: 'proj-iskcon-bijainagar',
+      slug: 'iskcon-bijainagar-portal',
+      title: 'ISKCON Bijainagar — Temple Website & Member Portal',
+      categoryId: 'cat-web-software',
+      coverImage: '/project-images/iskcon-bijainagar/screenshot-1.png',
       shortDescription:
-        'WordPress + WooCommerce wellness e-commerce and practitioner/stockist network platform built with Elementor — with product catalogue (Health Supplements, Cosmetics, Sports Nutrition, Bundles), practitioner and stockist registration portals, and shopping cart.',
+      'Full-stack PHP/MySQL temple platform with a public site, member portal (daily Sadhana tracking, spiritual queries), Razorpay donation integration across 7 seva pages with a reusable modal, UPI screenshot OCR fallback (Tesseract amount-match verification), Braj Pass generation, donation receipt emails via PHPMailer, and a permission-granular Admin/Super Admin panel with separate session namespaces and auto-migration schema.',
       briefing:
-        'A WordPress and WooCommerce-based wellness e-commerce and network platform for Eveda Healthcare, a wellness brand operating across a practitioner and stockist network. The site serves three audience types — retail customers, practitioners, and stockists — with a fully functional product catalogue, shopping cart, category browsing, and separate registration portals for practitioners and stockists. Built with Elementor for the design system and page layouts.',
+        'ISKCON Bijainagar is a multi-layer web platform for the ISKCON temple in Bijainagar, Rajasthan. It combines a public-facing temple website, a member portal with daily Sadhana (spiritual practice) tracking and query management, a full Razorpay-integrated donation system with a UPI screenshot OCR fallback, Braj Pass generation, and a permission-granular Admin/Super Admin panel — all built in plain PHP (no framework) with PDO/MySQL, Bootstrap 5, and PHPMailer.',
       problemContext:
-        'Eveda Healthcare needed a platform that goes beyond a simple product listing — they operate a network where practitioners and stockists are both distribution points and brand partners. The website needed to serve retail customers buying direct, practitioners registering for professional access, and stockists registering as resale partners, all from a single domain.',
+        "Temple communities need a single trusted platform for members to track their spiritual practice, submit donations, ask questions to temple authorities, and receive passes for Braj visits — currently managed through scattered WhatsApp messages, paper forms, and manual bookkeeping. Admins need visibility across member activity, donations, and queries without relying on a developer for every update.",
       targetUsers:
-        'Retail customers buying wellness products online; registered practitioners accessing bulk pricing and professional resources; and stockists registering as local distribution points for Eveda products.',
+        'Temple devotees and members who want to log their daily Sadhana practice, submit queries to temple priests, donate to specific sevas, and receive a Braj Pass; and temple administrators and the Super Admin who manage member accounts, review submissions, respond to queries, manage donation records, and control admin permissions.',
       challenge:
-        'Building a unified platform that seamlessly handles e-commerce (cart, checkout, product categories, best sellers) alongside two distinct professional network registration flows (Practitioner and Stockist) — without the commercial and professional sections feeling disconnected.',
+        "The donation system needed to accept both UPI screenshot payments and Razorpay card/UPI payments reliably — with the UPI screenshot path requiring OCR verification of the screenshot's text to confirm that the amount matches and that a recognised UPI app marker is present, rejecting anything that doesn't look like a real payment proof. Separately, a permission system needed to give each admin access only to the sections they should see, enforced server-side on every request, not just hidden in the UI.",
       solutionApproach:
-        'Used WordPress with WooCommerce for the full e-commerce layer (product catalogue, cart, categories, best sellers) and Elementor for the design system and custom page layouts. Separate Practitioner and Stockist registration pages were designed with clear value-proposition copy before the registration CTA. Customer testimonials are segmented into three tabs (Customer Feedback, Practitioner Stories, Stockist Spotlights) to build credibility for each audience type.',
+        'Built as plain PHP with completely separate session namespaces for members and admins (different cookie names, different on-disk session folders, no cross-privilege elevation possible). The Razorpay flow uses three coordinated endpoints — order creation, browser-side signature verification, and a server-to-server webhook — with idempotent processing so a payment is only ever marked paid once, regardless of which path arrives first. The UPI screenshot fallback uses Tesseract OCR to extract text from the uploaded image, checks for a recognised UPI app marker, and requires an exact rupee-amount match before accepting the donation. An auto-migration system applies all schema changes on the first request, with no manual SQL to run on deploy.',
       keyFeatures: [
-        'WooCommerce product catalogue: Health Supplements, Natural Cosmetics, Sports Nutrition, Product Bundles',
-        'Shopping cart and checkout flow',
-        'Best sellers section on homepage',
-        'Register as Practitioner flow',
-        'Register as Stockist flow',
-        'Locate Stockists feature',
-        'Segmented testimonials: Customer Feedback, Practitioner Stories, Stockist Spotlights',
-        'Newsletter subscription',
-        'Elementor-built custom layouts',
-        'Mobile-responsive WordPress theme',
-        'Social media links (Facebook, LinkedIn, X, Instagram)',
+        'Public temple marketing site: Home, About, Events, Blog, Donation pages, Privacy/Terms/Refund',
+        'Member portal: Register, Complete Profile, Dashboard, Daily Sadhana logging (one per day, editable same-day), Sadhana History, Spiritual Queries',
+        'Braj Pass generation: public form, unique pass code, downloadable styled pass card (client-side canvas render)',
+        'ISKCON Youth Pass and ISKCON Girls Pass flows',
+        '7 Razorpay donation pages (General, Food for Life, Sadhu Seva, Online Puja, Vigrah Seva, Bhagavatam Daan, Gita Daan) with a single reusable modal',
+        'UPI screenshot donation fallback: Tesseract OCR verification of payment app marker + amount match before accepting',
+        'Idempotent Razorpay webhook handler with dedup event log',
+        'Donation receipt page (print/PDF) + automatic receipt email via PHPMailer',
+        'Admin panel with per-section permission keys, enforced server-side on every request',
+        'Super Admin: create/manage admins, grant/revoke permissions per section',
+        'Separate member and admin session storage; rate-limited login (5 attempts → 15-min lockout)',
+        'Auto-migration schema system: schema builds and updates itself on first request, nothing to run by hand',
+        'Forced password change on first admin login',
+        'Full HTTPS-aware session security (Secure cookie flag auto-applied on HTTPS)',
       ],
       uxDecisions:
-        'The homepage leads with two equal-priority CTAs — "Locate Stockists" and "Explore Products" — because new visitors split between wanting to find local product access and browsing the catalogue. The three-tab testimonial section is a deliberate trust-building device: each audience type sees social proof from people in their own role, not generic reviews.',
+        "The 'Donate Now' CTA in the nav opens the same reusable donation modal regardless of which page the visitor is on, so there's no navigation dead-end when a devotee decides to donate. Sadhana logging is a one-submission-per-day form that's editable until midnight — this mirrors the discipline of the actual practice while being forgiving of mistakes. The Braj Pass is a standalone URL (not linked from the nav) designed to be shared via QR code or direct link, keeping it accessible without requiring a member account.",
       frontendEngineering:
-        'Built on WordPress with WooCommerce for e-commerce functionality, Elementor 4.x for page building and design system, with custom CSS for branding and layout refinements.',
+        'Plain PHP 8.1+, PDO/MySQL for all database access, Bootstrap 5 for responsive layout, and PHPMailer (vendored, no Composer) for SMTP email. The auto-migration system uses CREATE TABLE IF NOT EXISTS + column existence checks run on every request — fast no-ops after the first run, zero manual SQL on deploy. Razorpay Key Secret lives only in server-side PHP; the browser receives only the publishable Key ID as required by Razorpay Checkout.',
       resultsImpact:
-        'Delivered a fully functional e-commerce and network platform supporting retail sales, practitioner registration, and stockist onboarding — a single website serving three distinct audience journeys.',
-      client: 'Eveda Healthcare',
-      date: '2026-02-01',
-      role: 'Front-End Developer & Product Designer',
-      tools: ['WordPress', 'WooCommerce', 'Elementor', 'CSS', 'PHP'],
+        'A complete digital platform for the temple community: members can track spiritual practice, submit donations, and receive verified passes; temple admins have full visibility into all activity; and donations are accepted through two independent, verified paths with receipt emails and a print-friendly receipt page.',
+      client: 'ISKCON Bijainagar',
+      date: '2026-07-01',
+      role: 'Full-Stack Developer',
+      tools: ['PHP 8', 'MySQL', 'PDO', 'Bootstrap 5', 'PHPMailer', 'Razorpay', 'Tesseract OCR', 'JavaScript'],
       skillsDemonstrated: [
-        'WordPress + WooCommerce e-commerce development',
-        'Elementor page builder design system',
-        'Multi-audience (customer / practitioner / stockist) UX design',
-        'Product catalogue and shopping cart implementation',
-        'Network platform registration flow design',
-        'Segmented social proof design',
+        'Full-stack PHP application architecture without a framework',
+        'Razorpay payment gateway integration (order, verify, webhook)',
+        'UPI screenshot OCR verification (Tesseract CLI)',
+        'Idempotent payment processing with dedup webhook handling',
+        'Granular permission system enforced server-side',
+        'Separate member/admin session architecture',
+        'Auto-migration database schema management',
+        'Donation receipt generation (print/PDF) and automated email',
+        'Client-side pass card rendering (canvas → image download)',
       ],
       gallery: [
-        'https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1200&auto=format&fit=crop',
+        '/project-images/iskcon-bijainagar/screenshot-1.png',
+        '/project-images/iskcon-bijainagar/screenshot-2.png',
+        '/project-images/iskcon-bijainagar/screenshot-3.png',
+        '/project-images/iskcon-bijainagar/screenshot-4.png',
+        '/project-images/iskcon-bijainagar/screenshot-5.png',
+        '/project-images/iskcon-bijainagar/screenshot-6.png',
+        '/project-images/iskcon-bijainagar/screenshot-7.png',
+        '/project-images/iskcon-bijainagar/screenshot-8.png',
+        '/project-images/iskcon-bijainagar/screenshot-9.png',
+        '/project-images/iskcon-bijainagar/screenshot-10.png',
+        '/project-images/iskcon-bijainagar/screenshot-11.png',
       ],
-      liveUrl: 'https://www.evedahealthcare.com/',
+      liveUrl: '',
       repoUrl: '',
-      featured: false,
+      featured: true,
     },
   ],
 }
