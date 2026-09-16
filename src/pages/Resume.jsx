@@ -93,18 +93,19 @@ export default function Resume() {
 
           {/* download btn */}
           <div className="mt-8 flex flex-wrap gap-3">
-            <button
-              onClick={() => window.print()}
+            <a
+              href="/Rahul-Mathur-CV.pdf"
+              download="Rahul-Mathur-CV.pdf"
               className="inline-flex items-center gap-2 rounded-full bg-brass px-6 py-2.5 font-body text-sm font-medium text-ink transition-opacity hover:opacity-90 print:hidden"
             >
-              ↓ Save / Print as PDF
-            </button>
-            <a
-              href="/resume"
+              ↓ Download CV (PDF)
+            </a>
+            <button
+              onClick={() => window.print()}
               className="inline-flex items-center gap-2 rounded-full border border-paper/30 px-6 py-2.5 font-body text-sm font-medium text-paper/80 transition-colors hover:border-brass hover:text-brass print:hidden"
             >
-              View Resume Page →
-            </a>
+              ⎙ Print / Save as PDF
+            </button>
           </div>
         </div>
       </div>

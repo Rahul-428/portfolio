@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useContentStore } from '../context/ContentContext.jsx'
 import usePageMeta from '../hooks/usePageMeta.js'
 
-/* ─── tiny ProjectCard inline (no import needed, keeps Home self-contained) ── */
+/* ─── FeaturedCard ──────────────────────────────────────────────────────── */
 function FeaturedCard({ project, categorySlug }) {
   return (
     <div className="group flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-white h-full">
@@ -51,97 +51,172 @@ function FeaturedCard({ project, categorySlug }) {
   )
 }
 
-/* ─── Infinite Autoplay Carousel ────────────────────────────────────────── */
-const VISIBLE = 4        // cards shown at once
-const AUTOPLAY_MS = 3500 // ms between auto-advances
+/* ─── Smooth Infinite Carousel ───────────────────────────────────────────
+   Strategy: build a track of [clone-last-N, ...real, clone-first-N].
+   Translate the track to show the current window. When we land on a
+   clone, instantly (no transition) jump to the matching real position.
+   This gives a perfectly seamless loop with zero visual pop.
+   Responsive: 1 card on mobile (<640px), 2 on tablet, 4 on desktop.
+──────────────────────────────────────────────────────────────────────── */
+const AUTOPLAY_MS = 3200
+const TRANSITION = 'transform 0.55s cubic-bezier(0.4, 0, 0.2, 1)'
 
 function FeaturedCarousel({ projects, categories }) {
   const total = projects.length
-  // We clone the array: [...projects, ...projects] for infinite feel
-  const [idx, setIdx] = useState(0)        // left-most real index (0-based)
-  const [anim, setAnim] = useState(true)   // CSS transition on/off
-  const [animKey, setAnimKey] = useState(0) // force re-render for direction
-  const [slideDir, setSlideDir] = useState('next')
-  const timerRef = useRef(null)
-  const isAnimating = useRef(false)
 
-  const go = useCallback((direction) => {
-    if (isAnimating.current) return
-    isAnimating.current = true
-    setSlideDir(direction)
-    setAnimKey((k) => k + 1)
-    setIdx((prev) => {
-      if (direction === 'next') return (prev + 1) % total
-      return (prev - 1 + total) % total
-    })
-    setTimeout(() => { isAnimating.current = false }, 420)
-  }, [total])
+  // How many cards visible — read from a ref updated on resize
+  const visibleRef = useRef(4)
+  const [visible, setVisible] = useState(4)
 
-  const goNext = useCallback(() => go('next'), [go])
-  const goPrev = useCallback(() => go('prev'), [go])
-
-  // Autoplay
   useEffect(() => {
-    timerRef.current = setInterval(goNext, AUTOPLAY_MS)
-    return () => clearInterval(timerRef.current)
-  }, [goNext])
+    function update() {
+      const w = window.innerWidth
+      const v = w < 640 ? 1 : w < 1024 ? 2 : 4
+      visibleRef.current = v
+      setVisible(v)
+    }
+    update()
+    window.addEventListener('resize', update)
+    return () => window.removeEventListener('resize', update)
+  }, [])
 
-  const resetTimer = useCallback(() => {
+  // Clone count = visible so the loop always looks full
+  const cloneCount = visible
+
+  // Build track: [clone of last N] + [real] + [clone of first N]
+  const track = [
+    ...projects.slice(total - cloneCount),
+    ...projects,
+    ...projects.slice(0, cloneCount),
+  ]
+  const trackLen = track.length
+
+  // Current index into track (starts at cloneCount so real items are shown first)
+  const [trackIdx, setTrackIdx] = useState(cloneCount)
+  const [transEnabled, setTransEnabled] = useState(true)
+  const timerRef = useRef(null)
+  const pendingJump = useRef(false)
+
+  // Dot index = real project index
+  const dotIdx = ((trackIdx - cloneCount) % total + total) % total
+
+  // translate: each card is (100/visible)% wide, track offset accordingly
+  const pct = (trackIdx / trackLen) * 100
+
+  // ── navigate ────────────────────────────────────────────────────────
+  const advance = useCallback((dir) => {
+    if (pendingJump.current) return
+    setTransEnabled(true)
+    setTrackIdx((prev) => prev + dir)
+  }, [])
+
+  const goNext = useCallback(() => advance(1),  [advance])
+  const goPrev = useCallback(() => advance(-1), [advance])
+
+  // ── after each slide — detect if we're on a clone, jump silently ────
+  useEffect(() => {
+    // After we've slid to a clone, wait for transition to finish then jump
+    const firstReal = cloneCount
+    const lastReal  = cloneCount + total - 1
+
+    if (trackIdx < firstReal || trackIdx > lastReal) {
+      pendingJump.current = true
+      const t = setTimeout(() => {
+        setTransEnabled(false)
+        if (trackIdx < firstReal) {
+          setTrackIdx(trackIdx + total)
+        } else {
+          setTrackIdx(trackIdx - total)
+        }
+        // Re-enable transition after one frame
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            pendingJump.current = false
+            setTransEnabled(true)
+          })
+        })
+      }, 560) // slightly after the 550ms transition
+      return () => clearTimeout(t)
+    }
+  }, [trackIdx, cloneCount, total])
+
+  // ── autoplay ────────────────────────────────────────────────────────
+  const startTimer = useCallback(() => {
     clearInterval(timerRef.current)
-    timerRef.current = setInterval(goNext, AUTOPLAY_MS)
-  }, [goNext])
+    timerRef.current = setInterval(() => {
+      if (!pendingJump.current) advance(1)
+    }, AUTOPLAY_MS)
+  }, [advance])
 
-  const handlePrev = () => { goPrev(); resetTimer() }
-  const handleNext = () => { goNext(); resetTimer() }
-  const handleDot  = (i) => {
-    if (isAnimating.current) return
-    isAnimating.current = true
-    setSlideDir(i > idx ? 'next' : 'prev')
-    setAnimKey((k) => k + 1)
-    setIdx(i)
-    setTimeout(() => { isAnimating.current = false }, 420)
-    resetTimer()
+  useEffect(() => {
+    startTimer()
+    return () => clearInterval(timerRef.current)
+  }, [startTimer])
+
+  const handlePrev = () => { goPrev(); startTimer() }
+  const handleNext = () => { goNext(); startTimer() }
+  const handleDot  = (realI) => {
+    if (pendingJump.current) return
+    setTransEnabled(true)
+    setTrackIdx(cloneCount + realI)
+    startTimer()
   }
 
-  // Build the visible window — infinite loop by cycling
-  const getCard = (offset) => {
-    const realIdx = ((idx + offset) % total + total) % total
-    return projects[realIdx]
+  // Touch swipe
+  const touchX = useRef(null)
+  const onTouchStart = (e) => { touchX.current = e.touches[0].clientX }
+  const onTouchEnd   = (e) => {
+    if (touchX.current === null) return
+    const dx = e.changedTouches[0].clientX - touchX.current
+    if (Math.abs(dx) > 40) dx < 0 ? handleNext() : handlePrev()
+    touchX.current = null
   }
 
-  // On mobile show 1, sm: 2, lg: 4
-  const cards = Array.from({ length: VISIBLE }, (_, i) => getCard(i))
+  // Card width as percentage of track
+  const cardWidthPct = 100 / trackLen
 
   return (
     <div className="relative">
-      {/* Cards */}
-      <div className="overflow-hidden">
+      {/* Track wrapper — clips overflow */}
+      <div
+        className="overflow-hidden rounded-2xl"
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+      >
+        {/* Track — all cards in one flex row */}
         <div
-          key={animKey}
-          className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
           style={{
-            animation: `carousel-slide-${slideDir} 0.4s cubic-bezier(0.4,0,0.2,1) both`,
+            display: 'flex',
+            width: `${(trackLen / visible) * 100}%`,
+            transform: `translateX(-${(trackIdx / trackLen) * 100}%)`,
+            transition: transEnabled ? TRANSITION : 'none',
+            willChange: 'transform',
           }}
         >
-          {cards.map((project, i) => {
+          {track.map((project, i) => {
             const cat = categories.find((c) => c.id === project.categoryId)
             return (
-              <FeaturedCard key={`${project.id}-${idx}-${i}`} project={project} categorySlug={cat?.slug} />
+              <div
+                key={`${project.id}-${i}`}
+                style={{ width: `${cardWidthPct}%`, flexShrink: 0, padding: '0 10px' }}
+              >
+                <FeaturedCard project={project} categorySlug={cat?.slug} />
+              </div>
             )
           })}
         </div>
       </div>
 
-      {/* Arrows */}
+      {/* Prev / Next arrows */}
       <button
         onClick={handlePrev}
         aria-label="Previous projects"
-        className="absolute -left-4 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white border border-ink/15 shadow-md text-ink text-xl hover:bg-brass hover:border-brass hover:text-ink transition-colors"
+        className="absolute -left-4 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white border border-ink/15 shadow-md text-ink text-xl hover:bg-brass hover:border-brass hover:text-ink transition-all duration-200"
       >‹</button>
       <button
         onClick={handleNext}
         aria-label="Next projects"
-        className="absolute -right-4 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white border border-ink/15 shadow-md text-ink text-xl hover:bg-brass hover:border-brass hover:text-ink transition-colors"
+        className="absolute -right-4 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white border border-ink/15 shadow-md text-ink text-xl hover:bg-brass hover:border-brass hover:text-ink transition-all duration-200"
       >›</button>
 
       {/* Dot indicators */}
@@ -152,23 +227,13 @@ function FeaturedCarousel({ projects, categories }) {
             onClick={() => handleDot(i)}
             aria-label={`Go to project ${i + 1}`}
             className={`rounded-full transition-all duration-300 ${
-              i === idx ? 'w-6 h-2.5 bg-brass' : 'w-2 h-2 bg-ink/20 hover:bg-ink/40'
+              i === dotIdx
+                ? 'w-6 h-2.5 bg-brass'
+                : 'w-2 h-2 bg-ink/20 hover:bg-ink/40'
             }`}
           />
         ))}
       </div>
-
-      {/* Keyframe styles */}
-      <style>{`
-        @keyframes carousel-slide-next {
-          from { opacity: 0; transform: translateX(40px); }
-          to   { opacity: 1; transform: translateX(0); }
-        }
-        @keyframes carousel-slide-prev {
-          from { opacity: 0; transform: translateX(-40px); }
-          to   { opacity: 1; transform: translateX(0); }
-        }
-      `}</style>
     </div>
   )
 }
@@ -275,7 +340,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Featured Projects — Infinite Autoplay Carousel */}
+      {/* Featured Projects — Smooth Infinite Autoplay Carousel */}
       {featuredProjects.length > 0 && (
         <section className="border-b border-ink/10">
           <div className="container-page py-16 md:py-24">
@@ -288,6 +353,7 @@ export default function Home() {
                 View all →
               </Link>
             </div>
+            {/* px-5 so the arrow buttons (-left-4/-right-4) have room without clipping */}
             <div className="px-5">
               <FeaturedCarousel projects={featuredProjects} categories={categories} />
             </div>

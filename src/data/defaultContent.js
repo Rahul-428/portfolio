@@ -6,7 +6,7 @@ const defaultContent = {
   // Bump this whenever defaultContent.js's projects/categories/etc change in
   // a way that should override what's already cached in a visitor's browser
   // (see src/utils/storage.js and ContentContext.jsx for how this is used).
-  seedVersion: 16,
+  seedVersion: 17,
 
   site: {
     title: 'Rahul Mathur',
@@ -1449,7 +1449,7 @@ const defaultContent = {
         '/project-images/iskcon-bijainagar/screenshot-10.png',
         '/project-images/iskcon-bijainagar/screenshot-11.png',
       ],
-      liveUrl: '',
+      liveUrl: 'https://iskconbijainagar.com/',
       repoUrl: '',
       featured: true,
     },
