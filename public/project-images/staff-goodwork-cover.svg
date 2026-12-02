@@ -1,0 +1,27 @@
+<svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#101427"/>
+      <stop offset="100%" stop-color="#1c2550"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bgGood)"/>
+  <g opacity="0.9">
+    <circle cx="1030" cy="470" r="110" fill="none" stroke="#e0b23c" stroke-width="3"/>
+    <line x1="1030" y1="470" x2="1030" y2="400" stroke="#e0b23c" stroke-width="4" stroke-linecap="round"/>
+    <line x1="1030" y1="470" x2="1080" y2="490" stroke="#e0b23c" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="1030" cy="470" r="6" fill="#e0b23c"/>
+  </g>
+  <text x="90" y="220" font-family="Georgia, 'Times New Roman', serif" font-size="24" letter-spacing="4" fill="#e0b23c">HR &amp; PAYROLL PORTAL</text>
+  <text x="90" y="320" font-family="Georgia, 'Times New Roman', serif" font-size="82" font-weight="600" fill="#f6f4ee">Staff GoodWork</text>
+  <text x="90" y="390" font-family="Georgia, 'Times New Roman', serif" font-size="40" fill="#f6f4eecc">Overtime Management</text>
+  <text x="90" y="450" font-family="Arial, sans-serif" font-size="22" fill="#f6f4eeaa">Multi-unit OT calculation · role-based access · CSV/PDF reports</text>
+  <g font-family="'Courier New', monospace" font-size="16" fill="#e0b23c">
+    <rect x="90" y="500" width="120" height="34" rx="17" fill="none" stroke="#e0b23c55"/>
+    <text x="112" y="522">PHP</text>
+    <rect x="225" y="500" width="140" height="34" rx="17" fill="none" stroke="#e0b23c55"/>
+    <text x="247" y="522">MySQL</text>
+    <rect x="380" y="500" width="200" height="34" rx="17" fill="none" stroke="#e0b23c55"/>
+    <text x="402" y="522">Role-Based Auth</text>
+  </g>
+</svg>

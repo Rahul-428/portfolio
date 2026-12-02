@@ -1,0 +1,33 @@
+<svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgFire" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a1210"/>
+      <stop offset="100%" stop-color="#3a1a12"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#c0431e"/>
+      <stop offset="100%" stop-color="#f0a13a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bgFire)"/>
+  <polygon points="1200,0 1200,800 750,800" fill="#2a140d"/>
+  <g opacity="0.9">
+    <path d="M980 620 C960 560 1010 540 995 480 C1040 510 1050 570 1010 610 C1030 590 1015 555 1010 545 C1015 585 985 600 980 620 Z" fill="url(#flame)"/>
+    <circle cx="990" cy="470" r="70" fill="none" stroke="#f0a13a" stroke-width="2" opacity="0.35"/>
+    <circle cx="990" cy="470" r="110" fill="none" stroke="#f0a13a" stroke-width="1.5" opacity="0.2"/>
+  </g>
+  <text x="90" y="220" font-family="Georgia, 'Times New Roman', serif" font-size="24" letter-spacing="4" fill="#f0a13a">FIRE SAFETY &amp; ASSET MANAGEMENT</text>
+  <text x="90" y="320" font-family="Georgia, 'Times New Roman', serif" font-size="86" font-weight="600" fill="#f6f4ee">Fire Asset</text>
+  <text x="90" y="390" font-family="Georgia, 'Times New Roman', serif" font-size="86" font-weight="600" fill="#f6f4ee">Compliance Suite</text>
+  <text x="90" y="450" font-family="Arial, sans-serif" font-size="22" fill="#f6f4eeaa">QR-based inspection tracking · Web admin · Mobile scanner</text>
+  <g font-family="'Courier New', monospace" font-size="16" fill="#f0a13a">
+    <rect x="90" y="500" width="150" height="34" rx="17" fill="none" stroke="#f0a13a55"/>
+    <text x="112" y="522">Node.js</text>
+    <rect x="255" y="500" width="140" height="34" rx="17" fill="none" stroke="#f0a13a55"/>
+    <text x="277" y="522">React</text>
+    <rect x="410" y="500" width="190" height="34" rx="17" fill="none" stroke="#f0a13a55"/>
+    <text x="432" y="522">PostgreSQL</text>
+    <rect x="615" y="500" width="180" height="34" rx="17" fill="none" stroke="#f0a13a55"/>
+    <text x="637" y="522">Expo / RN</text>
+  </g>
+</svg>

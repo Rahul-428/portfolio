@@ -1,0 +1,30 @@
+<svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgTrade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07130f"/>
+      <stop offset="100%" stop-color="#0e2b1f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bgTrade)"/>
+  <g opacity="0.85" stroke-linecap="round">
+    <line x1="920" y1="560" x2="920" y2="480" stroke="#3fbf7f" stroke-width="6"/>
+    <rect x="905" y="500" width="30" height="45" fill="#3fbf7f"/>
+    <line x1="970" y1="540" x2="970" y2="420" stroke="#3fbf7f" stroke-width="6"/>
+    <rect x="955" y="440" width="30" height="70" fill="#3fbf7f"/>
+    <line x1="1020" y1="500" x2="1020" y2="440" stroke="#e2574c" stroke-width="6"/>
+    <rect x="1005" y="450" width="30" height="35" fill="#e2574c"/>
+    <line x1="1070" y1="470" x2="1070" y2="360" stroke="#3fbf7f" stroke-width="6"/>
+    <rect x="1055" y="380" width="30" height="70" fill="#3fbf7f"/>
+  </g>
+  <text x="90" y="220" font-family="Georgia, 'Times New Roman', serif" font-size="24" letter-spacing="4" fill="#3fbf7f">TRADING &amp; MARKET SIGNALS</text>
+  <text x="90" y="320" font-family="Georgia, 'Times New Roman', serif" font-size="86" font-weight="600" fill="#f6f4ee">Trade Mania</text>
+  <text x="90" y="450" font-family="Arial, sans-serif" font-size="22" fill="#f6f4eeaa">Live charts · AI-assisted signals · market news &amp; alerts</text>
+  <g font-family="'Courier New', monospace" font-size="16" fill="#3fbf7f">
+    <rect x="90" y="500" width="220" height="34" rx="17" fill="none" stroke="#3fbf7f55"/>
+    <text x="112" y="522">React Native</text>
+    <rect x="325" y="500" width="120" height="34" rx="17" fill="none" stroke="#3fbf7f55"/>
+    <text x="347" y="522">Expo</text>
+    <rect x="460" y="500" width="180" height="34" rx="17" fill="none" stroke="#3fbf7f55"/>
+    <text x="482" y="522">TypeScript</text>
+  </g>
+</svg>
