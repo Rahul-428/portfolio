@@ -107,16 +107,18 @@ A couple of practical notes:
 
 ## 4. Your projects
 
-I reviewed your project folders and pre-loaded them into the site as real portfolio entries (in `src/data/defaultContent.js`), organized into categories. A later pass through `Projects.zip` added the three enterprise builds at the end of the Web Software list below:
+I reviewed your project folders and pre-loaded them into the site as real portfolio entries (in `src/data/defaultContent.js`), organized into categories. Later passes through `Projects.zip`, `OrbitHR.zip`, and `report-automation.zip` added the enterprise builds below:
 
 **Web Software**
 - **Fire Asset** — fire-safety equipment inspection platform (QR-based tracking, web admin dashboard, mobile scanner app). Node.js/Express/PostgreSQL backend, React admin, React Native/Expo scanner.
+- **Orbit HR** — multi-tenant HRMS with one NestJS API serving Next.js web, Expo mobile, and Tauri desktop clients; auth/SSO, attendance, leave, statutory payroll, recruitment, performance, and Socket.IO messaging, with CASL + PostgreSQL row-level security. NestJS / Prisma / PostgreSQL / Redis / BullMQ / Terraform.
 - **Abhivyakti** — bilingual (Hindi/English) employee suggestion portal with voice-to-text input and an analytics admin dashboard. PHP/MySQL.
 - **Staff GoodWork** — multi-unit overtime/payroll management portal with role-based access and CSV/PDF reporting. PHP/MySQL.
 - **Visitor** — multi-branch visitor check-in/out system with photo capture and automated host email alerts. PHP/MySQL/PHPMailer.
 - **Contractor Workforce** — contractor attendance, payroll and wage ERP with Excel attendance import, statutory deductions (PF/ESIC/PT/LWF), a staged payroll workflow, and 36-permission role access. React 19 / NestJS / PostgreSQL / Prisma.
 - **DocCollect** — supplier document collection portal where vendors submit compliance certificates (ZDHC, RSL, GOTS, OEKO-TEX, MSDS, TDS, CAS) against a per-item checklist, with expiry tracking, CSV bulk upload, and Excel/ZIP exports. PHP 8 / MySQL.
 - **LNJ Knowledge Sharing & Self-Learning Portal** — production rewrite of the group learning portal: public no-login catalogue plus a four-role admin hierarchy, scoped bulk upload, XLSX/CSV reports, and hardened session auth. React 19 / Fastify 5 / PostgreSQL.
+- **ERP Report Automation** — budget/commitment, JV, lot-wise, yarn, and customer-master reports pulled from AS/400 (Infor M3) over ODBC into MySQL staging, with CSV export and scheduled email delivery. PHP 8 / ODBC / MySQL / Bootstrap 5.
 
 **Mobile App**
 - **Trade Mania** — trading & market-signals app with live charts, AI-assisted signals, and news. React Native/Expo/TypeScript.

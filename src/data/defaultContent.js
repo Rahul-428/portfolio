@@ -6,11 +6,11 @@ const defaultContent = {
   // Bump this whenever defaultContent.js's projects/categories/etc change in
   // a way that should override what's already cached in a visitor's browser
   // (see src/utils/storage.js and ContentContext.jsx for how this is used).
-  seedVersion: 21,
+  seedVersion: 23,
 
   site: {
     title: 'Rahul Mathur',
-    tagline: 'Full-Stack Developer & Mobile App Developer',
+    tagline: 'Full-Stack Developer & Project Manager',
     logoText: 'RM.',
     email: 'rahulmathur04rm@gmail.com',
     phone: '+91 89495 76772',
@@ -28,26 +28,26 @@ const defaultContent = {
     heroEyebrow: 'Portfolio — 2026',
     heroTitle: 'I build software that solves real problems.',
     heroSubtitle:
-      'A full-stack developer and mobile app developer working across web applications, HR & compliance systems, and cross-platform mobile apps. Selected work below.',
+      'A full-stack developer and project manager who takes products from requirements and design through build, release and support — enterprise web platforms, APIs, HR and payroll systems, and cross-platform mobile apps. Selected work below.',
     heroImage:
       'https://images.unsplash.com/photo-1522199755839-a2bacb67c546?q=80&w=1600&auto=format&fit=crop',
     aboutHeading: 'About',
     aboutText:
-      'Full-Stack Developer with 4+ years of experience building web and mobile applications across React, React Native, TypeScript, JavaScript, Node.js, Express, PHP, PostgreSQL, and MySQL. Experienced in taking products from requirements and UI design through frontend development, backend/API development, database design, authentication, authorization, third-party integrations, testing, deployment, and production support. Built enterprise HR, workforce, fire-safety asset management, real-estate, trading, employee engagement, and community applications. Hands-on experience with Google Play Store publishing, cPanel/hPanel/FTP deployment, payment gateway integration, REST APIs, OTP, email, push notifications, role-based access control, audit logging, and reporting.',
+      'Full-Stack Developer and Project Manager with 4+ years of experience delivering web platforms, APIs and mobile applications. Works end-to-end — requirements, scoping, UI design, architecture, frontend and backend development, database design, testing, deployment and production support — and leads delivery across phased roadmaps, stakeholder reviews and release planning. Deep in the TypeScript ecosystem (React 19, Next.js, React Native/Expo, TanStack, Tailwind) and Node.js backends (NestJS, Fastify, Express) over PostgreSQL/Prisma, with equal strength in PHP 8/MySQL. Built multi-tenant HR and payroll systems, workforce and compliance platforms, ERP reporting automation, visitor and document management, and community apps. Experienced with Google Play publishing, cPanel/hPanel/FTP and Docker deployment, payment gateways, REST APIs, SSO, granular RBAC, audit logging, reporting, and cross-platform design systems.',
     stats: [
-      { label: 'Projects shipped', value: '25+' },
-      { label: 'Technologies used', value: '20+' },
+      { label: 'Projects shipped', value: '27+' },
+      { label: 'Technologies used', value: '30+' },
       { label: 'Domains covered', value: '15+' },
     ],
     skills: [
-      'React',
-      'React Native / Expo',
-      'Node.js & Express',
-      'PHP & MySQL',
-      'PostgreSQL',
+      'React & Next.js',
       'TypeScript',
-      'Tailwind CSS',
-      'REST APIs',
+      'React Native / Expo',
+      'NestJS & Node.js',
+      'PostgreSQL & Prisma',
+      'PHP & MySQL',
+      'Docker & CI/CD',
+      'Project Management',
     ],
     ctaHeading: "Let's build something worth shipping.",
     ctaButtonLabel: 'Get in touch',
@@ -182,6 +182,9 @@ const defaultContent = {
       keyFeatures: [
         'Public knowledge catalogue with search and filters — no login required to browse',
         'Four-role hierarchy: Super Admin / Central Admin / Unit Admin / User with a permission matrix',
+        'Role-scoped dashboards (User / Unit Admin / Central Admin) with category and file-type breakdowns',
+        'User administration with temporary passwords that must be changed at first sign-in',
+        'Approval queue: unit admins preview, approve, or reject submissions with feedback',
         'Scoped resource upload and Excel-driven bulk upload with validation',
         'Scoped reports with XLSX and CSV export (ExcelJS)',
         'Email routing through a database-backed outbox for reliable delivery',
@@ -214,6 +217,19 @@ const defaultContent = {
       gallery: [
         '/project-images/learning/screenshot-1.png',
         '/project-images/learning/screenshot-2.png',
+        '/project-images/learning/screenshot-3.png',
+        '/project-images/learning/screenshot-4.png',
+        '/project-images/learning/screenshot-5.png',
+        '/project-images/learning/screenshot-6.png',
+        '/project-images/learning/screenshot-7.png',
+        '/project-images/learning/screenshot-8.png',
+        '/project-images/learning/screenshot-9.png',
+        '/project-images/learning/screenshot-10.png',
+        '/project-images/learning/screenshot-11.png',
+        '/project-images/learning/screenshot-12.png',
+        '/project-images/learning/screenshot-13.png',
+        '/project-images/learning/screenshot-14.png',
+        '/project-images/learning/screenshot-15.png',
       ],
       liveUrl: 'https://apps.lnjbhilwara.com/learning/',
       repoUrl: '',
@@ -475,6 +491,75 @@ const defaultContent = {
         '/project-images/contractor-workforce/screenshot-2.png',
       ],
       liveUrl: 'https://apps.lnjbhilwara.com/contractor-workforce/login',
+      repoUrl: '',
+      featured: true,
+    },
+    {
+      id: 'proj-orbit-hr',
+      slug: 'orbit-hr-multi-tenant-hrms',
+      title: 'Orbit HR — Multi-Tenant HRMS & People Operations',
+      categoryId: 'cat-web-software',
+      coverImage: '/project-images/orbit-hr/screenshot-1.png',
+      shortDescription:
+        'A multi-tenant HRMS delivered as one NestJS API and three clients — Next.js web, Expo mobile and a Tauri desktop shell — spanning auth and SSO, employee onboarding, shifts, geofenced attendance, leave and approvals, statutory payroll with signed PDF payslips, recruitment and performance, announcements and messaging, with permissions enforced three times: route guard, CASL, and PostgreSQL row-level security.',
+      briefing:
+        'Orbit HR is a people-operations platform for multi-branch organizations: one API and one database serving a responsive web app, a React Native mobile app and a desktop shell. It covers the full employee lifecycle — invite and onboarding, shifts and attendance, leave and approvals, payroll, recruitment, performance and internal communication — with every screen scoped to the signed-in user\'s organization, branch and role.',
+      problemContext:
+        'HR operations in multi-branch organizations fragment quickly: employee masters live in spreadsheets, attendance is reconciled by hand, payroll depends on one person\'s local workbook, approvals happen over email, and branches see too much or too little. Point tools fix one slice and create new exports to reconcile. The product needed a single source of truth with strict tenant and branch isolation.',
+      targetUsers:
+        'Employees who check in, request leave and read payslips; managers who approve attendance, leave and reviews; branch and central administrators who maintain people, shifts and payroll; and superadmins who configure organizations, permissions and SSO.',
+      challenge:
+        'One backend had to serve three very different clients while enforcing the same rules everywhere, and the security model had to be real rather than cosmetic: scope derived from the JWT, checked at the route, re-checked in the application layer and backed by row-level security in PostgreSQL. Payroll added a second hard problem — a statutory, effective-dated pay engine that recomputes safely, resumes after failure and is signed off by more than one person without duplicating a run.',
+      solutionApproach:
+        'A pnpm + Turborepo monorepo holds the NestJS 12 API (Prisma 6, PostgreSQL 18, Redis 8, BullMQ 6, Socket.IO), a Next.js 16 static-export web app, an Expo SDK 58 mobile app and a Tauri 2 desktop shell, with shared Zod types, a generated OpenAPI client and a token-driven UI kit used identically on web and native. Authentication covers password, email OTP, TOTP, invites and reset with rotating refresh tokens; organizations, branches and permissions are enforced through a route guard, CASL abilities and PostgreSQL RLS. The payroll engine stores money as integer paise, encrypts salary fields at rest and runs an idempotent lock → compute → sign-off → finance → disburse → publish pipeline with maker-checker. Redis caches permissions and holidays; BullMQ runs notifications and digest jobs with retries and dead-lettering.',
+      keyFeatures: [
+        'One NestJS API serving web, mobile and desktop clients from a shared typed contract',
+        'Three-layer authorization: route permission guard, CASL abilities and PostgreSQL row-level security',
+        'Authentication with password, email OTP, TOTP, invites, reset and rotating refresh tokens',
+        'Per-organization OIDC and SAML SSO with JIT provisioning and email-domain discovery',
+        'Employee onboarding with drafts, invites, transfers and deactivation',
+        'Shifts with branch overrides, geofenced check-in/out, breaks and automatic day close',
+        'Leave types with accrual, carryover, probation eligibility and manager-routed approvals',
+        'Statutory payroll runs with effective-dated structures, pro-rata/LOP, maker-checker and signed PDF payslips',
+        'Recruitment pipeline, onboarding plans, review cycles, goals and one-on-ones',
+        'Announcements, push/email/in-app notifications with an 8:00 AM digest, and Socket.IO team messaging',
+        'Append-only audit log with time-boxed, audited impersonation for support',
+        'CI gates on RLS coverage, secrets, vulnerabilities, WCAG 2.1 AA and visual regressions',
+        'Dockerized deployment to AWS ECS Fargate via Terraform with RDS, Redis, EFS and CloudWatch alarms',
+      ],
+      uxDecisions:
+        'The product had to feel right on three surfaces without three designs. A single tokens file drives web and native components, so spacing, type and colour stay consistent while each client follows its platform conventions — sidebar and tables on web, tab shell and sheets on mobile. Every list, form and dashboard was designed with explicit empty, loading, error and permission-denied states, because in HR those states are routine. Role-aware navigation hides what a user cannot do instead of failing after a click, and payroll shows the current run stage and who must sign off next rather than one irreversible button.',
+      frontendEngineering:
+        'The web app is Next.js 16 with React 19, TanStack Query and a static export, themed light/dark with next-themes and built on a Tailwind + token-driven component library documented in Storybook. Mobile is Expo SDK 58 with Expo Router and NativeWind 4; desktop is a Tauri 2 shell around the web build with tray, deep links, keychain storage and an updater channel. API types flow from NestJS Swagger into a generated openapi-fetch client, so contract changes surface at compile time. Playwright covers end-to-end and visual regression flows with axe checks enforcing WCAG 2.1 AA, and k6 scripts load-test payroll runs and read-heavy endpoints.',
+      resultsImpact:
+        'Orbit HR shipped through seven delivery phases — foundation, core HR, payroll, talent and performance, communication and SSO, hardening, and release readiness — each documented in runbooks and acceptance reports. The result is a complete HRMS: a payroll engine held to a 94.8% domain-coverage test bar, tenant isolation enforced in the database, accessibility and visual-regression gates in CI, and a Terraform deployment with automatic rollback.',
+      client: 'Independent Product',
+      date: '2026-12-03',
+      role: 'Full-Stack Developer & Product Lead',
+      tools: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'TanStack Query', 'Storybook', 'Expo SDK 58', 'React Native', 'NativeWind', 'Tauri 2', 'NestJS 12', 'Prisma 6', 'PostgreSQL 18', 'Redis 8', 'BullMQ 6', 'Socket.IO', 'CASL', 'Swagger/OpenAPI', 'Docker', 'Terraform', 'AWS ECS Fargate', 'Playwright', 'Vitest', 'Jest', 'k6'],
+      skillsDemonstrated: [
+        'Multi-tenant SaaS architecture with organization and branch scoping',
+        'Defence-in-depth authorization: route guards, CASL and PostgreSQL RLS',
+        'Statutory payroll engine with effective-dated structures and maker-checker approval',
+        'Single API serving three clients through a generated typed client contract',
+        'SSO integration: OIDC and SAML with JIT provisioning',
+        'Real-time messaging and notification pipeline (Socket.IO, BullMQ, FCM/APNs)',
+        'Design system with tokens shared across web and native',
+        'Accessibility (WCAG 2.1 AA) and visual regression testing in CI',
+        'Infrastructure as code (Terraform, AWS ECS Fargate, RDS, Redis, CloudWatch)',
+        'Phased product delivery, technical documentation and release management',
+      ],
+      gallery: [
+        '/project-images/orbit-hr/screenshot-1.png',
+        '/project-images/orbit-hr/screenshot-2.png',
+        '/project-images/orbit-hr/screenshot-3.png',
+        '/project-images/orbit-hr/screenshot-4.png',
+        '/project-images/orbit-hr/screenshot-5.png',
+        '/project-images/orbit-hr/screenshot-6.png',
+        '/project-images/orbit-hr/screenshot-7.png',
+        '/project-images/orbit-hr/screenshot-8.png',
+      ],
+      liveUrl: '',
       repoUrl: '',
       featured: true,
     },
@@ -996,6 +1081,59 @@ const defaultContent = {
       liveUrl: 'https://apps.lnjbhilwara.com/employee-event-reminder/index.php?route=login',
       repoUrl: '',
       featured: true,
+    },
+    {
+      id: 'proj-report-automation',
+      slug: 'erp-report-automation-suite',
+      title: 'ERP Report Automation — Budget, Production & Yarn Reports',
+      categoryId: 'cat-web-software',
+      coverImage: '/project-images/report-automation/screenshot-1.png',
+      shortDescription:
+        'Internal ERP reporting for an AS/400 (IBM i / Infor M3) environment: PHP 8.2 pages pull production, budget and inventory data over ODBC into a MySQL staging layer, reconcile budget vs commitment vs additional, and publish lot-wise, JV, yarn and customer-master reports with CSV export and scheduled email delivery.',
+      briefing:
+        'A suite of reporting pages used daily by plant, costing and finance teams. Each module queries the M3 ERP directly over ODBC, stages the result in MySQL, applies reconciliation and variance logic, and renders a filterable report in the browser. Several modules also build and email a fixed daily report, so shift meetings start from the same numbers.',
+      problemContext:
+        'The data lived in the ERP, but getting it out meant manual queries or ad-hoc spreadsheet pulls: budget versus commitment had to be reconciled by hand across cost centres, lot-wise mixing versus hand production was checked in separate extracts, and the daily yarn position was assembled each morning. Reports were slow to produce, easy to get wrong and hard to compare week to week.',
+      targetUsers:
+        'Plant and production managers tracking lot-wise yarn movement; costing and finance teams comparing budget, commitment and additional provisions; and the reporting staff who maintain and schedule the outputs.',
+      challenge:
+        'The ERP is authoritative but not convenient: legacy table structures, encoded dates and numeric codes, and queries that must be shaped before they are useful. The reports had to open fast enough for a meeting, run unattended every morning, and make clear how a number was derived — without writing to or risking the ERP itself.',
+      solutionApproach:
+        'Each report runs parameterised ODBC queries against the M3 production library, loads the results into a purpose-built MySQL staging table, and computes the business logic in SQL and PHP — budget, commitment and additional buckets for a division and financial year; lot-wise mixing versus hand-production variance; yarn issued by facility and item. A shared connection and helper layer keeps queries consistent, and the daily yarn module builds an emailed report from the previous day\'s figures on a schedule.',
+      keyFeatures: [
+        'Budget vs commitment vs additional analysis by division, year, cost centre and sub-code',
+        'Lot-wise report comparing mixing quantity against hand production with variance percentage',
+        'Daily yarn issued report generated from yesterday\'s ERP data and emailed automatically',
+        'JV, NKH/MDP and digital report views for division-specific reporting',
+        'Customer master report with search by code, name and status, preview and CSV export',
+        'ODBC access to IBM i / Infor M3 with a MySQL staging and reconciliation layer',
+        'Filter-driven reporting UI: division, year, cost centre, facility and item parameters',
+        'Reusable procedural PHP helpers for query building, grouping and export',
+      ],
+      uxDecisions:
+        'Reports are built around the question the user actually asks — what is committed against this budget, how much yarn moved yesterday — so each page opens with one filter row and returns a dense, printable table rather than a generic query builder. Totals and variance percentages sit next to the detail they summarize, and every report can be exported so it drops into an existing sheet or email without reformatting.',
+      frontendEngineering:
+        'PHP 8.2 procedural pages with Bootstrap 5 layouts, client-side validation and lightweight JavaScript for loading states. ODBC handles reads from the ERP; mysqli writes to the MySQL staging database, where reconciliation and variance logic run in SQL. CSV exports are generated server-side with dated filenames, and the scheduled modules run under cron with SMTP delivery.',
+      resultsImpact:
+        'The suite turned recurring spreadsheet work into a repeatable pipeline: budget and production numbers are consistent across teams, the yarn position reaches inboxes before the shift meeting, and customer data can be searched and exported without ERP access. The modules continue to run as internal tools for day-to-day plant and finance reporting.',
+      client: 'Rswm Ltd.',
+      date: '2026-08-17',
+      role: 'Full-Stack Developer',
+      tools: ['PHP 8.2', 'ODBC', 'IBM i (AS/400)', 'Infor M3', 'MySQL', 'Bootstrap 5', 'JavaScript', 'CSV Export', 'SMTP / Mailer', 'Cron'],
+      skillsDemonstrated: [
+        'Legacy ERP integration over ODBC (IBM i / Infor M3 schema)',
+        'Staging and reconciliation layer in MySQL',
+        'Budget, commitment and variance reporting logic',
+        'Scheduled report generation and email automation',
+        'Operational reporting UX with filters and CSV export',
+        'Maintaining and extending a live production reporting suite',
+      ],
+      gallery: [
+        '/project-images/report-automation/screenshot-1.png',
+      ],
+      liveUrl: '',
+      repoUrl: '',
+      featured: false,
     },
     {
       id: 'proj-socialhub',

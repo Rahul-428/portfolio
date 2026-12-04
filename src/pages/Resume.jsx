@@ -60,7 +60,7 @@ function Project({ name, stack, children }) {
 export default function Resume() {
   usePageMeta(
     'Resume',
-    'Full-Stack Developer resume of Rahul Mathur — React 19, Next.js, React Native, NestJS, Fastify, Node.js, PHP, PostgreSQL, Prisma, TypeScript.'
+    'Full-Stack Developer and Project Manager resume of Rahul Mathur — React 19, Next.js, React Native, NestJS, Fastify, Node.js, PHP, PostgreSQL, Prisma, TypeScript, multi-tenant HRMS and payroll delivery.'
   )
 
   return (
@@ -73,7 +73,7 @@ export default function Resume() {
             Rahul Mathur
           </h1>
           <p className="mt-3 font-body text-lg text-paper/70">
-            Full-Stack Developer · Enterprise Web, APIs & Mobile Apps
+            Full-Stack Developer & Project Manager · Enterprise Web, APIs & Mobile Apps
           </p>
 
           {/* contact row */}
@@ -117,19 +117,21 @@ export default function Resume() {
           {/* Summary */}
           <Section id="summary" label="Professional Summary">
             <p className="font-body text-base leading-relaxed text-ink/75 max-w-3xl">
-              Full-Stack Developer with 4+ years of experience designing and shipping production web platforms, REST APIs, and cross-platform mobile applications. Delivered enterprise systems for contract-labour payroll, fire-safety compliance, supplier document management, HR operations, and knowledge sharing. Works end-to-end across the TypeScript/React ecosystem (React 19, Next.js, React Native/Expo, TanStack, Tailwind, shadcn/ui) and Node.js backends (NestJS, Fastify, Express) with PostgreSQL/Prisma and Sequelize — and is equally productive in PHP 8/MySQL. Strong in granular RBAC and permission matrices, secure authentication (JWT, hashed opaque sessions, scrypt/bcrypt), audit logging, statutory payroll engines, payment gateways (Razorpay orders, subscriptions, idempotent webhooks), Excel import/export reporting, offline-first mobile sync, and deployment to Linux hosting, cPanel, Docker, and Google Play. A product-design background (Figma, Adobe XD) enables efficient design-to-code execution with attention to usability and maintainable architecture.
+              Full-Stack Developer and Project Manager with 4+ years of experience taking products from requirements and design through delivery and production support. Leads multi-phase roadmaps, scopes and estimates work, runs stakeholder reviews and releases, and stays hands-on across the stack — React 19/Next.js and React Native/Expo on the frontend; NestJS, Fastify, Express and PHP 8 on the server; PostgreSQL/Prisma, MySQL and Redis for data. Shipped 27+ projects including a multi-tenant HRMS with statutory payroll, a contractor payroll ERP, fire-safety compliance, knowledge and document portals, and ERP report automation. Strong in multi-tenant architecture and row-level security, OIDC/SAML SSO, granular RBAC, audit logging, payment gateways, reporting pipelines and offline-first mobile sync. A product-design background (Figma, Adobe XD) keeps design-to-code delivery efficient and usability-focused.
             </p>
           </Section>
 
           {/* Highlights */}
           <Section id="highlights" label="Career Highlights">
             <ul className="max-w-3xl space-y-2">
-              <Li>Shipped 25+ web, mobile, and platform projects across manufacturing, HR and payroll, compliance, real estate, healthcare, retail, trading, and community sectors.</Li>
+              <Li>Shipped 27+ web, mobile, and platform projects across manufacturing, HR and payroll, compliance, real estate, healthcare, retail, trading, reporting, and community sectors.</Li>
+              <Li>Delivered a seven-phase, multi-tenant HRMS with one NestJS API and three clients (Next.js, Expo, Tauri), statutory payroll with maker-checker sign-off, OIDC/SAML SSO, and authorization enforced at the route guard, CASL and PostgreSQL row-level security layers.</Li>
               <Li>Engineered a contractor-workforce ERP with Excel attendance import, statutory payroll (PF 12% on a ₹15,000 wage ceiling, ESIC, PT, LWF, TDS), a five-stage approval workflow, and a 36-permission RBAC model.</Li>
               <Li>Built a three-part fire-safety compliance platform — Express API, React admin console, and offline-first Expo scanner — unified by QR asset identity and audit-ready PDF/Excel exports.</Li>
               <Li>Re-platformed a legacy PHP learning portal to React 19 + Fastify 5 + PostgreSQL 18 with hardened session authentication, scoped bulk upload, and XLSX/CSV reporting.</Li>
               <Li>Integrated Razorpay one-time orders, recurring subscriptions, and idempotent webhooks, including UPI-screenshot verification via Tesseract OCR.</Li>
-              <Li>Published Android applications to Google Play and deployed production web systems to cPanel/hPanel, FTP/SFTP, and Docker environments.</Li>
+              <Li>Planned and ran delivery across concurrent projects — requirements and scope, phased roadmaps, estimation, stakeholder demos, acceptance testing, release checklists, runbooks, and post-release support.</Li>
+              <Li>Published Android applications to Google Play and deployed production web systems to cPanel/hPanel, FTP/SFTP, Docker, and Terraform-provisioned AWS.</Li>
             </ul>
           </Section>
 
@@ -139,39 +141,47 @@ export default function Resume() {
               {[
                 {
                   cat: 'Frontend',
-                  items: ['React 19', 'Next.js', 'TypeScript', 'JavaScript (ES2022+)', 'TanStack Query', 'TanStack Router', 'TanStack Table', 'Redux Toolkit', 'Zustand', 'React Hook Form', 'Zod', 'Tailwind CSS', 'shadcn/ui', 'Radix UI', 'Bootstrap 5', 'HTML5', 'CSS3', 'Vite', 'Recharts', 'Chart.js', 'Responsive Design', 'Vue.js'],
+                  items: ['React 19', 'Next.js 16', 'TypeScript', 'JavaScript (ES2022+)', 'TanStack Query', 'TanStack Router', 'TanStack Table', 'Redux Toolkit', 'Zustand', 'React Hook Form', 'Zod', 'Tailwind CSS', 'shadcn/ui', 'Radix UI', 'Bootstrap 5', 'HTML5', 'CSS3', 'Vite', 'Recharts', 'Chart.js', 'Storybook', 'Responsive Design', 'Vue.js'],
                 },
                 {
                   cat: 'Backend & APIs',
-                  items: ['Node.js', 'NestJS', 'Express.js', 'Fastify', 'PHP 8', 'REST APIs', 'tRPC', 'Swagger / OpenAPI', 'JWT', 'Session Auth', 'File Uploads', 'Rate Limiting'],
+                  items: ['Node.js', 'NestJS', 'Express.js', 'Fastify', 'PHP 8', 'REST APIs', 'tRPC', 'Swagger / OpenAPI', 'WebSockets (Socket.IO)', 'BullMQ Job Queues', 'Redis', 'JWT', 'Session Auth', 'OIDC / SAML SSO', 'File Uploads', 'Rate Limiting'],
                 },
                 {
                   cat: 'Databases & Data',
-                  items: ['PostgreSQL', 'MySQL', 'Prisma', 'Sequelize', 'PDO', 'MongoDB', 'SQL Schema Design', 'Migrations', 'Parameterised SQL'],
+                  items: ['PostgreSQL', 'MySQL', 'Prisma', 'Sequelize', 'PDO', 'MongoDB', 'SQL Schema Design', 'PostgreSQL Row-Level Security', 'Migrations', 'Parameterised SQL', 'Query Optimisation'],
                 },
                 {
-                  cat: 'Mobile',
-                  items: ['React Native', 'Expo', 'Expo Router', 'Android', 'Google Play Console', 'OTP Authentication', 'Push Notifications', 'Offline-First Sync', 'Camera / QR Scanning'],
+                  cat: 'Mobile & Desktop',
+                  items: ['React Native', 'Expo', 'Expo Router', 'NativeWind', 'Android', 'Google Play Console', 'Tauri 2 Desktop', 'OTP Authentication', 'Push Notifications', 'Offline-First Sync', 'Camera / QR Scanning'],
                 },
                 {
                   cat: 'Security',
-                  items: ['JWT Access & Refresh Tokens', 'Opaque Session Tokens (Hashed at Rest)', 'BCrypt', 'scrypt', 'CSRF Protection', 'HttpOnly Cookies', 'Input Validation', 'Prepared Statements', 'Audit Logging', 'Account Lockout'],
+                  items: ['JWT Access & Refresh Tokens', 'Opaque Session Tokens (Hashed at Rest)', 'OIDC / SAML SSO', 'TOTP / 2FA', 'CASL Authorization', 'Row-Level Security', 'BCrypt', 'scrypt', 'CSRF Protection', 'HttpOnly Cookies', 'Audit Logging', 'Account Lockout', 'Secret Scanning'],
                 },
                 {
                   cat: 'Payments & Integrations',
-                  items: ['Razorpay Orders', 'Razorpay Subscriptions', 'Webhooks', 'UPI / QR Payments', 'Tesseract OCR', 'PHPMailer / SMTP', 'OTP / SMS', 'Third-Party REST APIs'],
+                  items: ['Razorpay Orders', 'Razorpay Subscriptions', 'Webhooks', 'UPI / QR Payments', 'Tesseract OCR', 'PHPMailer / SMTP', 'OTP / SMS', 'FCM / APNs', 'Third-Party REST APIs'],
                 },
                 {
                   cat: 'Reporting & Data Exchange',
-                  items: ['Excel Import/Export (xlsx, ExcelJS)', 'CSV', 'PDF Reports', 'Dashboard Analytics', 'DataTables'],
+                  items: ['Excel Import/Export (xlsx, ExcelJS)', 'CSV', 'PDF Reports', 'Scheduled Email Reports', 'ODBC / ERP Extraction', 'Reconciliation & Variance Analysis', 'Dashboard Analytics', 'DataTables'],
                 },
                 {
                   cat: 'Architecture',
-                  items: ['Monorepos', 'Multi-Tenant / Scoped Data Access', 'Permission Matrices (RBAC)', 'Payroll Rule Engines', 'Approval Workflows', 'Email Outbox Pattern', 'Database Migration Runners'],
+                  items: ['Monorepos (pnpm + Turborepo)', 'Multi-Tenant Isolation', 'Permission Matrices (RBAC)', 'Payroll Rule Engines', 'Approval Workflows', 'Background Jobs (BullMQ)', 'Redis Caching', 'Email Outbox Pattern', 'Database Migration Runners'],
+                },
+                {
+                  cat: 'Testing & Quality',
+                  items: ['Playwright', 'Vitest', 'Jest', 'k6 Load Testing', 'axe / WCAG 2.1 AA', 'Visual Regression', 'API Contract Testing'],
+                },
+                {
+                  cat: 'Project & Delivery',
+                  items: ['Project Planning', 'Roadmapping', 'Requirements Gathering', 'Scope & Estimation', 'Stakeholder Communication', 'Sprint Planning', 'Agile / Scrum', 'Risk Management', 'UAT & Acceptance', 'Release Management', 'Technical Documentation', 'Team Coordination'],
                 },
                 {
                   cat: 'Deployment & Tools',
-                  items: ['Docker', 'cPanel', 'hPanel', 'FTP/SFTP', 'Domain & SSL', 'Environment Configuration', 'Production Builds', 'Cron Jobs', 'Git', 'GitHub', 'Postman', 'Figma', 'Adobe XD', 'Design Systems', 'Agile / Scrum'],
+                  items: ['Docker', 'Terraform', 'AWS ECS Fargate', 'RDS / Redis / EFS / CloudWatch', 'CI Quality Gates', 'cPanel', 'hPanel', 'FTP/SFTP', 'Domain & SSL', 'Environment Configuration', 'Production Builds', 'Cron Jobs', 'Git', 'GitHub', 'Postman', 'Figma', 'Adobe XD', 'Design Systems'],
                 },
               ].map(({ cat, items }) => (
                 <div key={cat} className="flex flex-col gap-2 sm:flex-row sm:gap-6">
@@ -186,8 +196,10 @@ export default function Resume() {
 
           {/* Experience */}
           <Section id="experience" label="Professional Experience">
-            <Job role="Full-Stack Developer" company="RSWM Ltd." period="2023 – Present">
+            <Job role="Full-Stack Developer & Project Manager" company="RSWM Ltd." period="2023 – Present">
               <Li>Designed and delivered enterprise internal platforms — contractor workforce and payroll, labor management, fire-safety compliance, supplier document collection, HR portals, and a knowledge-sharing portal — used daily across multiple business units.</Li>
+              <Li>Plan and lead delivery across concurrent products: gather requirements, scope and estimate work, sequence phases and milestones, run stakeholder reviews, and own acceptance, release checklists, and post-release support.</Li>
+              <Li>Produce the documentation that keeps delivery predictable — architecture notes, API contracts, admin guides, runbooks, and phase acceptance reports.</Li>
               <Li>Architected API-first applications with React 19/TypeScript frontends and Node.js (NestJS/Fastify/Express) or PHP backends over PostgreSQL and MySQL, including relational schema design, migrations, and Prisma/Sequelize data layers.</Li>
               <Li>Implemented granular role-based access control (up to 36 permissions), unit-scoped data isolation, JWT and hardened session authentication, audit logging, and server-side authorization enforced on every request.</Li>
               <Li>Built payroll and business-rule engines encoding statutory deductions (PF, ESIC, professional tax, LWF, TDS) and overtime, with multi-stage approval workflows and complete audit trails.</Li>
@@ -206,6 +218,16 @@ export default function Resume() {
 
           {/* Selected projects */}
           <Section id="projects" label="Selected Full-Stack Projects">
+            <Project
+              name="Orbit HR — Multi-Tenant HRMS & People Operations"
+              stack="Next.js 16 · React 19 · TypeScript · Expo SDK 58 · Tauri 2 · NestJS 12 · Prisma · PostgreSQL 18 · Redis · BullMQ · Socket.IO · CASL · Terraform"
+            >
+              <Li>Led a seven-phase build of a multi-tenant HRMS serving web, mobile, and desktop from one NestJS API, with organization/branch scoping and a token-driven design system shared across platforms.</Li>
+              <Li>Enforced authorization three times — permission guard, CASL abilities, and PostgreSQL row-level security — alongside password/OTP/TOTP auth, rotating refresh tokens, and per-organization OIDC/SAML SSO with JIT provisioning.</Li>
+              <Li>Implemented an effective-dated statutory payroll engine with maker-checker sign-off, encrypted salary fields, pro-rata/LOP, PDF payslips, plus recruitment, performance, announcements, and Socket.IO team messaging.</Li>
+              <Li>Set the release quality bar: 94.8% payroll/date domain coverage, WCAG 2.1 AA axe checks, visual regression, k6 load tests, and Terraform deployment to AWS ECS Fargate with automatic rollback.</Li>
+            </Project>
+
             <Project
               name="Contractor Workforce — Attendance, Payroll & Wage ERP"
               stack="React 19 · TypeScript · NestJS · Prisma · PostgreSQL · TanStack Query · Zustand · Tailwind CSS · shadcn/ui · Docker"
@@ -246,15 +268,6 @@ export default function Resume() {
               <Li>Delivered a typed SPA architecture with TanStack Router/Query/Table, React Hook Form + Zod validation, and Recharts usage analytics.</Li>
             </Project>
 
-            <Project
-              name="Trade Mania — Market Signals Mobile App"
-              stack="React Native · Expo · TypeScript"
-            >
-              <Li>Developed a mobile market-information application featuring market indices, trading signals, financial news, charts, AI-assisted features, subscriptions, and push notifications.</Li>
-              <Li>Built reusable data-dense mobile components including market cards, signal cards, and statistical UI components.</Li>
-              <Li>Integrated backend services and APIs and implemented authentication, local persistence, notification handling, and mobile-specific workflows.</Li>
-              <Li>Worked with Android-specific storage and notification requirements and prepared mobile applications for production deployment.</Li>
-            </Project>
           </Section>
 
           {/* Additional Projects */}
@@ -297,6 +310,14 @@ export default function Resume() {
                   ],
                 },
                 {
+                  name: 'ERP Report Automation — Budget, Production & Yarn Reports',
+                  stack: 'PHP 8.2 · ODBC (IBM i / Infor M3) · MySQL · Bootstrap 5 · CSV Export · Cron / SMTP',
+                  points: [
+                    'Built PHP reporting modules that extract M3 ERP data over ODBC into a MySQL staging layer and reconcile budget, commitment, and additional provisions by division, year, cost centre, and sub-code.',
+                    'Automated lot-wise mixing vs hand-production variance and a daily yarn-issued report emailed before shift start, plus customer-master search, preview, and CSV export.',
+                  ],
+                },
+                {
                   name: 'Abhivyakti — Employee Suggestion Portal',
                   stack: 'PHP 8 · MySQL · Bootstrap 5 · Chart.js · DataTables · Web Speech API',
                   points: [
@@ -318,6 +339,14 @@ export default function Resume() {
                   points: [
                     'Designed an enterprise visitor-management ecosystem spanning a React Native/Expo mobile app and a PHP administrative web portal.',
                     'Implemented visitor check-in/check-out with photo capture, automated host email alerts, department and designation master data, and date-wise inside/outside reporting.',
+                  ],
+                },
+                {
+                  name: 'Trade Mania — Market Signals Mobile App',
+                  stack: 'React Native · Expo · TypeScript',
+                  points: [
+                    'Developed a market-information app with indices, trading signals, financial news, charts, AI-assisted features, subscriptions, and push notifications.',
+                    'Built reusable data-dense mobile components, integrated backend APIs, and handled authentication, local persistence, notification flows, and production Android release prep.',
                   ],
                 },
                 {
@@ -353,16 +382,20 @@ export default function Resume() {
                   body: 'Deployment on cPanel, hPanel, FTP/SFTP, and Docker; domain and SSL configuration, environment setup, cron jobs, and production troubleshooting.',
                 },
                 {
+                  heading: 'Cloud & Infrastructure',
+                  body: 'Terraform-provisioned AWS (ECS Fargate, RDS, Redis, EFS, CloudWatch), Docker images, CI quality gates, and rollback-ready deploy runbooks.',
+                },
+                {
                   heading: 'Payments & Billing',
                   body: 'Razorpay merchant configuration and integration across one-time orders, recurring subscriptions, and idempotent server-side webhooks; UPI/QR payment flows.',
                 },
                 {
                   heading: 'Auth & Security',
-                  body: 'JWT access/refresh tokens, opaque session tokens hashed at rest, bcrypt/scrypt hashing, CSRF protection, rate limiting, account lockout, audit logging, and RBAC.',
+                  body: 'JWT access/refresh and rotating refresh tokens, opaque sessions hashed at rest, OIDC/SAML SSO, TOTP, CASL and PostgreSQL row-level security, bcrypt/scrypt, CSRF, rate limiting, account lockout, and audit logging.',
                 },
                 {
                   heading: 'Data & Reporting',
-                  body: 'Excel and CSV import pipelines with validation, ExcelJS/xlsx exports, PDF reports, and dashboard analytics for operational and payroll teams.',
+                  body: 'Excel/CSV import pipelines, ExcelJS/xlsx exports, PDF reports, scheduled email reports, ODBC ERP extraction with reconciliation, and dashboard analytics.',
                 },
                 {
                   heading: 'Integrations',
@@ -420,7 +453,7 @@ export default function Resume() {
           {/* CTA */}
           <div className="rounded-2xl bg-ink p-8 text-center">
             <p className="font-display text-xl font-semibold text-paper">Interested in working together?</p>
-            <p className="mt-2 font-body text-sm text-paper/60">Available for full-stack and mobile development projects.</p>
+            <p className="mt-2 font-body text-sm text-paper/60">Available for full-stack, product, and project-management engagements.</p>
             <a
               href="mailto:rahulmathur04rm@gmail.com"
               className="mt-6 inline-flex items-center gap-2 rounded-full bg-brass px-6 py-2.5 font-body text-sm font-medium text-ink hover:opacity-90 transition-opacity"
